@@ -2,6 +2,7 @@
 
 import { BookCard } from "@/components/book/BookCard";
 import { Book } from "@/lib/types";
+import { BOOK_GRID_CLASS } from "./BooksGridStates";
 
 type ExtendedBook = Book & { isLocal?: boolean };
 
@@ -19,11 +20,11 @@ export function RemotwBooksGrid({ books }: Props) {
   }
 
   return (
-    <div className="">
-      <h2 className="font-[Oswald] text-2xl font-bold uppercase tracking-[3px] mb-8 text-text-primary">
+    <div>
+      <h3 className="mb-5 font-display text-2xl text-text-primary">
         Books
-      </h2>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      </h3>
+      <div className={BOOK_GRID_CLASS}>
         {books.map((book) => (
           <BookCard key={book.id} book={book} />
         ))}

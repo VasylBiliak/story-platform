@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button, Input } from "@/components/ui";
+import { Button, Input, Modal } from "@/components/ui";
 
 interface Props {
   isOpen: boolean;
@@ -38,64 +38,57 @@ export function DeleteAccountVerifyModal({ isOpen, userEmail, onVerify, onCancel
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
-      {/* Overlay */}
-      <div
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-        onClick={onCancel}
-      />
+    <Modal
+      isOpen={isOpen}
+      onClose={onCancel}
+      title="Confirm account ownership"
+      description="Enter your email and password to continue."
+    >
+      {error && (
+        <div className="p-3 rounded-xl border border-error/30 bg-error-bg text-error text-sm mb-4" role="alert">
+          {error}
+        </div>
+      )}
 
-      {/* Modal */}
-      <div className="relative bg-bg-primary border border-border rounded-xl shadow-xl p-6 m-4 max-w-md w-full">
-        <h2 className="text-xl font-bold text-text-primary mb-2">Confirm Account Ownership</h2>
-        <p className="text-text-secondary mb-6">Please enter your credentials to verify your identity.</p>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <Input
+          label="Email"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="Enter your email"
+          autoComplete="email"
+          required
+        />
 
-        {error && (
-          <div className="p-3 rounded bg-error-bg text-error text-sm mb-4">
-            {error}
-          </div>
-        )}
+        <Input
+          label="Password"
+          type="password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Enter your password"
+          autoComplete="current-password"
+          required
+        />
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <Input
-            label="Email"
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="Enter your email"
-            required
-          />
-
-          <Input
-            label="Password"
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="Enter your password"
-            required
-          />
-
-          <div className="flex gap-3 justify-end pt-2">
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={onCancel}
-              disabled={isVerifying}
-            >
-              Cancel
-            </Button>
-            <Button
-              type="submit"
-              variant="primary"
-              size="sm"
-              disabled={isVerifying}
-            >
-              {isVerifying ? "Verifying..." : "Continue"}
-            </Button>
-          </div>
-        </form>
-      </div>
-    </div>
+        <div className="flex flex-col-reverse sm:flex-row gap-3 sm:justify-end pt-2">
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={onCancel}
+            disabled={isVerifying}
+          >
+            Cancel
+          </Button>
+          <Button
+            type="submit"
+            variant="primary"
+            disabled={isVerifying}
+          >
+            {isVerifying ? "Verifying..." : "Continue"}
+          </Button>
+        </div>
+      </form>
+    </Modal>
   );
 }

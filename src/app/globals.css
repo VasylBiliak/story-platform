@@ -1,230 +1,230 @@
 @import "tailwindcss";
 
 /*
- * All colors must be defined here
- * Do not use hardcoded colors in components
- * Use only CSS variables and Tailwind tokens
+ * Amethyst design system
+ * ----------------------
+ * All colors are defined here. Do not hardcode colors in components:
+ * use the Tailwind tokens generated from this @theme block
+ * (e.g. bg-bg-secondary, text-text-secondary, border-border, bg-accent-strong).
+ *
+ * Palette roles
+ *   Deep Amethyst  #24103D  app canvas, dark surfaces
+ *   Royal Purple   #4B1E7A  panels, navigation tint
+ *   Rich Purple    #7038A5  filled actions (primary buttons, selected items)
+ *   Soft Amethyst  #A56DE2  links, focus rings, highlights
+ *   Light Lavender #D6B6F5  borders (low alpha), secondary text, premium highlights
+ *   Pale Lavender  #F3E8FF  primary text on dark surfaces
  */
 
 @theme {
-    --golden: #DAC165;
-    --color-bg-primary: #0D0D0D;
-    --gradient-primary: linear-gradient(180deg,
-    rgba(0, 0, 22, 0.984) 0%, rgb(1, 17, 27) 42%, 
-    rgb(0, 13, 17) 60%, rgb(3, 3, 40) 100%);
-  /* background: var(--gradient-primary); */
-    --color-bg-secondary: #1F1F1F;
+  /* Raw palette */
+  --color-amethyst-deep: #24103D;
+  --color-amethyst-royal: #4B1E7A;
+  --color-amethyst-rich: #7038A5;
+  --color-amethyst-soft: #A56DE2;
+  --color-amethyst-lavender: #D6B6F5;
+  --color-amethyst-pale: #F3E8FF;
 
-    /* Colors - Text */
-    --color-text-primary: #FFFFFF;
-    --color-text-secondary: #9CA3AF;
-    --color-text-tertiary: #6B7280;
+  /* Surfaces (tonal steps between Deep Amethyst and Royal Purple) */
+  --color-bg-primary: #24103D;
+  --color-bg-secondary: #321552;
+  --color-bg-tertiary: #3D1A66;
+  --color-bg-sunken: #1C0C31;
 
-    /* Colors - Borders */
-    --color-border: #2A2A2A;
-    --color-border-hover: #3A3A3A;
+  /* Text */
+  --color-text-primary: #F3E8FF;
+  --color-text-secondary: #C9B3E6;
+  --color-text-tertiary: #A58BC4;
+  --color-text-on-accent: #F3E8FF;
+  --color-text-on-light: #24103D;
 
-    /* Colors - Accents */
-    --color-accent-primary: #2f7cee;
-    --color-accent-primary-hover: #E6003E;
-    --color-accent-secondary: #2C7A4B;
-    --color-accent-tertiary: #DAC165;
-    --color-accent-buy: #DAC165;;
+  /* Borders */
+  --color-border: rgb(214 182 245 / 0.16);
+  --color-border-hover: rgb(214 182 245 / 0.34);
 
-    /* Colors - Status */
-    --color-success: #22c55e;
-    --color-success-bg: #064e3b;
-    --color-success-hover: #16a34a;
-    --color-error: #ef4444;
-    --color-error-bg: #7f1d1d;
-    --color-error-hover: #dc2626;
-    --color-warning: #f59e0b;
-    --color-warning-bg: #78350f;
-    --color-warning-hover: #d97706;
-    --color-info: #3b82f6;
-    --color-info-bg: #1e3a8a;
-    --color-info-hover: #2563eb;
+  /* Accents */
+  --color-accent-primary: #A56DE2;
+  --color-accent-primary-hover: #D6B6F5;
+  --color-accent-strong: #7038A5;
+  --color-accent-strong-hover: #8247BC;
+  --color-accent-secondary: #D6B6F5;
+  --color-accent-tertiary: #D6B6F5;
+  --color-accent-buy: #D6B6F5;
 
-    /* Colors - Dark theme (legacy) */
-    --color-dark-bg: #0D0D0D;
-    --color-dark-text: #FFFFFF;
-    --color-dark-border: #2A2A2A;
+  /* Status: muted tones that sit alongside the purple palette */
+  --color-success: #7FD9B0;
+  --color-success-bg: rgb(127 217 176 / 0.12);
+  --color-success-hover: #5FC79A;
+  --color-error: #F27A9B;
+  --color-error-bg: rgb(242 122 155 / 0.12);
+  --color-error-hover: #C92E5D;
+  --color-error-strong: #B4234F;
+  --color-warning: #F2C46D;
+  --color-warning-bg: rgb(242 196 109 / 0.12);
+  --color-warning-hover: #E5AE45;
+  --color-info: #A56DE2;
+  --color-info-bg: rgb(165 109 226 / 0.14);
+  --color-info-hover: #8247BC;
 
-    /* Modal overlay */
-    --modal_bg: rgba(0, 0, 0, 0.6);
+  /* Aliases used by chapter/payment components */
+  --color-status-success: #7FD9B0;
+  --color-status-success-bg: rgb(127 217 176 / 0.12);
+  --color-status-success-hover: #5FC79A;
+  --color-status-error: #F27A9B;
+  --color-status-error-bg: rgb(242 122 155 / 0.12);
+  --color-status-warning: #F2C46D;
+  --color-status-warning-bg: rgb(242 196 109 / 0.12);
 
-    /* Typography */
-    --font-base: 'Inter', system-ui, sans-serif;
-    --font-alt: 'Inter', system-ui, sans-serif;
-    --font-decorative: 'Oswald', sans-serif;
+  /* Legacy dark-theme names */
+  --color-dark-bg: #24103D;
+  --color-dark-text: #F3E8FF;
+  --color-dark-border: rgb(214 182 245 / 0.16);
 
-    /* Layout */
-    --max-width: 1400px;
-    --section-padding: 5rem;
+  /* Typography: next/font variables are set on <html> in layout.tsx */
+  --font-display: var(--font-marcellus), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-literata), Georgia, "Times New Roman", serif;
 
-    /* Border radius */
-    --border-radius-sm: 4px;
-    --border-radius-md: 8px;
-    --border-radius-lg: 12px;
+  /* Layout */
+  --container-site: 80rem;
+  --container-prose: 42rem;
 
-    /* Transitions */
-    --transition-fast: 0.2s ease;
-    --transition-normal: 0.3s ease;
-    --transition-slow: 0.5s ease;
+  /* Elevation */
+  --shadow-card: inset 0 1px 0 rgb(243 232 255 / 0.05), 0 18px 40px -24px rgb(8 2 18 / 0.85);
+  --shadow-raised: inset 0 1px 0 rgb(243 232 255 / 0.06), 0 24px 48px -20px rgb(8 2 18 / 0.9);
+  --shadow-glow: 0 0 0 1px rgb(165 109 226 / 0.45), 0 18px 44px -18px rgb(112 56 165 / 0.75);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Gradients: kept as plain custom properties so components can reuse them */
+:root {
+  --gradient-app:
+    radial-gradient(ellipse 70% 45% at 50% -8%, rgb(112 56 165 / 0.55), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 100% 100%, rgb(75 30 122 / 0.5), transparent 70%),
+    linear-gradient(180deg, #24103D 0%, #1C0C31 100%);
+  --gradient-surface: linear-gradient(180deg, rgb(112 56 165 / 0.2) 0%, rgb(112 56 165 / 0) 55%);
+  --gradient-hero:
+    radial-gradient(ellipse 60% 70% at 70% 45%, rgb(165 109 226 / 0.32), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 20% 20%, rgb(112 56 165 / 0.35), transparent 70%);
+  --gradient-lavender: linear-gradient(135deg, #F3E8FF 0%, #D6B6F5 100%);
+  --gradient-action: linear-gradient(180deg, #7E44B6 0%, #7038A5 100%);
+
+  color-scheme: dark;
 }
 
 @layer base {
-
-  *,
-  *::before,
-  *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
   }
 
   body {
-    font-family: "Inter", sans-serif;
-    background: var(--color-bg-primary);
-    color: var(--color-text-primary);
-    overflow-x: hidden;
-  }
-
-  /* HEADER */
-  header {
-    position: sticky;
-    top: 0;
-    background: var(--color-bg-primary);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--color-border);
-    max-width: 1400px;
-    margin: 0 auto;
-  }
-  header:hover {
-    backdrop-filter: blur(40px);
-  }
-
-  /* Smooth scroll offset for fixed header */
-  #books,
-  [id^="section-"] {
-    scroll-margin-top: 80px;
-  }
-
-  footer {
-    /* background: transparent; */
-    background: var(--color-dark-bg);
-    color: var(--color-dark-text);
-    padding: 60px 40px 30px;
-    max-width: 1400px;
-    margin: 0 auto;
-  }
-
-  @media (max-width: 768px) {
-    footer {
-      padding: 40px 20px 24px;
-    }
-  }
-
-  main {
-    width: 100%;
-    background-color: var(--color-bg-primary);
-    max-width: 1400px;
-    margin: 0 auto;
-  }
-
-  section {
+    position: relative;
     min-height: 100vh;
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0.5rem;
-    padding-top: 5rem;
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
-  /* Default button styling */
+  /* Fixed app backdrop (a pseudo element avoids background-attachment: fixed jank on mobile) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--gradient-app);
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  h3,
+  h4 {
+    line-height: 1.3;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
   button {
-    font-family: var(--font-decorative);
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    transition: 0.3s;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
   }
 
   label {
-    font-family: var(--font-alt);
     color: var(--color-text-secondary);
   }
 
-  /* ≥ 480px */
-  @media (min-width: 480px) {
-    section {
-      padding: 1rem;
-      padding-top: 6rem;
-    }
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--color-accent-strong);
   }
 
-  /* ≥ 640px */
-  @media (min-width: 640px) {
-    section {
-      padding: 1.5rem;
-      padding-top: 8rem;
-    }
+  :focus-visible {
+    outline: 2px solid var(--color-accent-primary);
+    outline-offset: 2px;
   }
 
-  /* ≥ 768px */
-  @media (min-width: 768px) {
-    section {
-      padding: 3rem;
-      padding-top: 9rem;
-    }
+  /* Anchored sections clear the sticky header */
+  #books,
+  [id^="section-"] {
+    scroll-margin-top: 88px;
   }
 
-  /* ≥ 1024px */
-  @media (min-width: 1024px) {
-    section {
-      padding: 4rem;
-      padding-top: 12rem;
-    }
+  ::selection {
+    background-color: var(--color-accent-strong);
+    color: var(--color-text-on-accent);
   }
 
-  /* ≥ 1280px */
-  @media (min-width: 1280px) {
-    section {
-      padding-left: 5rem;
-      padding-right: 5rem;
-      padding-top: 10rem;
-      /*padding-top: 10rem;*/
-    }
-  }
-
-  @media (min-width: 2400px) {
-    section {
-      padding-left: 6rem;
-      padding-right: 6rem;
-    }
-  }
-
-  /* scrollbar */
+  /* Scrollbar */
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg-sunken);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: white;
-    border-radius: 10px;
-  }
-    ::-webkit-scrollbar-track {
-    background: var(--color-bg-primary);
-
+    background: var(--color-amethyst-royal);
+    border: 2px solid var(--color-bg-sunken);
+    border-radius: 999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--color-accent-primary);
+    background: var(--color-amethyst-rich);
   }
 
-  /* ANIMATIONS */
+  /* Keyframes */
   @keyframes fadeUp {
     from {
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(16px);
     }
     to {
       opacity: 1;
@@ -241,62 +241,243 @@
     }
   }
 
-  .animate-fade-up {
-    animation: fadeUp 0.4s ease both;
+  @keyframes panelIn {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility bg-hero {
+  background-image: var(--gradient-hero);
+}
+
+@utility bg-action {
+  background-image: var(--gradient-action);
+}
+
+@utility bg-lavender {
+  background-image: var(--gradient-lavender);
+}
+
+@utility animate-fade-up {
+  animation: fadeUp 0.5s var(--ease-out-soft) both;
+}
+
+@utility animate-panel-in {
+  animation: panelIn 0.18s var(--ease-out-soft) both;
 }
 
 @layer components {
-  /* Button Variants */
-  .btn-primary {
-    background: var(--color-accent-primary);
-    color: var(--color-bg-primary);
-    border: none;
-    transition: all 0.3s ease;
+  /*
+   * Surfaces live in the components layer (not @utility) so any utility
+   * placed next to them, e.g. a border color or radius, always wins.
+   */
+
+  /* Raised panel: tinted royal surface with a soft top sheen */
+  .surface {
+    background-color: var(--color-bg-secondary);
+    background-image: var(--gradient-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-card);
   }
 
-  .btn-primary:hover {
-    background: var(--color-accent-primary-hover);
-    box-shadow: 0 0 20px rgba(238, 20, 75, 0.4);
+  /* Highlighted surface for selected / premium states */
+  .surface-selected {
+    background-color: var(--color-bg-tertiary);
+    background-image: linear-gradient(180deg, rgb(214 182 245 / 0.14) 0%, rgb(214 182 245 / 0) 70%);
+    border: 1px solid rgb(214 182 245 / 0.45);
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Form field shared by Input, Textarea and the raw inputs in the book editor */
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.875rem;
+    background-color: var(--color-bg-sunken);
+    border: 1px solid var(--color-border);
+    border-radius: 0.625rem;
+    color: var(--color-text-primary);
+    font-size: 1rem;
+    line-height: 1.5;
+    outline: none;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .field::placeholder {
+    color: var(--color-text-tertiary);
+    opacity: 1;
+  }
+
+  .field:hover:not(:disabled) {
+    border-color: var(--color-border-hover);
+  }
+
+  .field:focus {
+    border-color: var(--color-accent-primary);
+    box-shadow: 0 0 0 3px rgb(165 109 226 / 0.22);
+  }
+
+  .field:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .field[aria-invalid="true"] {
+    border-color: var(--color-error);
+  }
+
+  .field[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px rgb(242 122 155 / 0.22);
+  }
+
+  /* textarea + small caption variant */
+  textarea.field {
+    min-height: 7rem;
+    resize: vertical;
+  }
+
+  .field-sm {
+    min-height: 2.25rem;
+    padding: 0.375rem 0.625rem;
+    font-size: 0.875rem;
+    border-radius: 0.5rem;
+  }
+
+  .field-label {
+    display: block;
+    margin-bottom: 0.375rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+  }
+
+  /* Dashed upload drop zone */
+  .upload-zone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    border: 1.5px dashed rgb(214 182 245 / 0.3);
+    border-radius: 0.75rem;
+    background-color: rgb(28 12 49 / 0.6);
+    color: var(--color-text-secondary);
+    font-size: 0.875rem;
+    text-align: center;
+    cursor: pointer;
+    transition:
+      border-color 0.15s ease,
+      color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .upload-zone:hover {
+    border-color: var(--color-accent-primary);
+    background-color: rgb(75 30 122 / 0.3);
+    color: var(--color-text-primary);
+  }
+
+  .upload-zone:focus-within {
+    outline: 2px solid var(--color-accent-primary);
+    outline-offset: 2px;
+  }
+
+  /* Read-only pill (genres, tags) */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid rgb(214 182 245 / 0.22);
+    background-color: rgb(75 30 122 / 0.45);
+    color: var(--color-text-secondary);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  /* Legacy button classes, kept for components that do not use <Button> */
+  .btn-primary {
+    background-color: var(--color-accent-strong);
+    background-image: var(--gradient-action);
+    color: var(--color-text-on-accent);
+    border: 1px solid rgb(214 182 245 / 0.18);
+    transition: all 0.2s ease;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-image: none;
+    background-color: var(--color-accent-strong-hover);
+    box-shadow: 0 10px 24px -12px rgb(112 56 165 / 0.9);
   }
 
   .btn-outline {
     background: transparent;
     color: var(--color-text-primary);
-    border: 1.5px solid var(--color-text-primary);
+    border: 1px solid var(--color-border-hover);
     transition: all 0.2s ease;
   }
 
   .btn-outline:hover {
-    background: var(--color-text-primary);
-    color: var(--color-bg-primary);
+    border-color: var(--color-accent-primary);
+    background-color: rgb(165 109 226 / 0.1);
   }
 
   .btn-dark {
     background: var(--color-text-primary);
-    color: var(--color-bg-primary);
+    color: var(--color-text-on-light);
     border: none;
     transition: all 0.2s ease;
   }
 
   .btn-dark:hover {
-    background: var(--color-accent-primary);
-    color: var(--color-bg-primary);
+    background: var(--color-accent-primary-hover);
   }
 
-  /* Card Styles */
+  /* Card styles */
   .card {
-    background: var(--color-bg-primary);
+    background-color: var(--color-bg-secondary);
+    background-image: var(--gradient-surface);
     border: 1px solid var(--color-border);
-    transition: all 0.3s ease;
+    box-shadow: var(--shadow-card);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
   }
 
   .card-hover:hover {
     border-color: var(--color-border-hover);
   }
 
-  /* Link Styles */
+  /* Link styles */
   .link-primary {
     color: var(--color-text-secondary);
     transition: color 0.2s ease;
@@ -308,14 +489,20 @@
 
   .link-accent {
     color: var(--color-accent-primary);
-    transition: color 0.2s ease;
+    text-decoration: underline;
+    text-decoration-color: rgb(165 109 226 / 0.4);
+    text-underline-offset: 3px;
+    transition:
+      color 0.2s ease,
+      text-decoration-color 0.2s ease;
   }
 
   .link-accent:hover {
     color: var(--color-accent-primary-hover);
+    text-decoration-color: currentColor;
   }
 
-  /* Text Utilities */
+  /* Text utilities */
   .text-heading {
     color: var(--color-text-primary);
   }
@@ -328,7 +515,7 @@
     color: var(--color-text-tertiary);
   }
 
-  /* Border Utilities */
+  /* Border utilities */
   .border-default {
     border-color: var(--color-border);
   }
@@ -337,25 +524,32 @@
     border-color: var(--color-border-hover);
   }
 
-::selection {
-    background-color: var(--color-accent-primary);
-    color: var(--color-text-primary);
-}
+  /* Long-form chapter text */
+  .reading {
+    max-width: 68ch;
+    margin-inline: auto;
+    font-size: 1.0625rem;
+    line-height: 1.85;
+    color: rgb(243 232 255 / 0.9);
+  }
 
-::-moz-selection {
-    background-color: var(--color-accent-primary);
-    color: var(--color-text-primary);
-}
-/* globals.css або ваш файл стилів */
+  .reading p + p {
+    margin-top: 1.25em;
+  }
 
-
+  @media (min-width: 640px) {
+    .reading {
+      font-size: 1.1875rem;
+    }
+  }
 }
 
 input:-webkit-autofill,
-input:-webkit-autofill:hover, 
-input:-webkit-autofill:focus, 
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
-    -webkit-box-shadow: 0 0 0 1000px transparent inset !important; 
-    -webkit-text-fill-color: var(--color-text-primary) !important;
-    transition: background-color 5000s ease-in-out 0s;
+  -webkit-box-shadow: 0 0 0 1000px var(--color-bg-sunken) inset !important;
+  -webkit-text-fill-color: var(--color-text-primary) !important;
+  caret-color: var(--color-text-primary);
+  transition: background-color 5000s ease-in-out 0s;
 }

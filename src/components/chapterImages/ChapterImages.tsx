@@ -32,8 +32,8 @@ export default function ChapterImages({ images }: ChapterImagesProps) {
   };
 
   return (
-    <div className="mt-8">
-      <h3 className="text-lg font-semibold text-text-primary mb-4">Chapter Images</h3>
+    <div className="mt-12 border-t border-border pt-8">
+      <h3 className="font-display text-2xl text-text-primary mb-5">Chapter images</h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {images.map((image, index) => {
           const imageKey = getImageKey(image, index);
@@ -43,7 +43,7 @@ export default function ChapterImages({ images }: ChapterImagesProps) {
               key={imageKey}
               className="space-y-2"
             >
-              <div className="relative aspect-video bg-bg-tertiary rounded-lg overflow-hidden border border-border">
+              <div className="relative aspect-video bg-bg-tertiary rounded-xl overflow-hidden border border-border shadow-card">
                 <img
                   src={imageUrl}
                   alt={image.caption || "Chapter image"}
@@ -61,7 +61,7 @@ export default function ChapterImages({ images }: ChapterImagesProps) {
                 )}
               </div>
               {image.caption && (
-                <figcaption className="text-sm text-text-secondary text-center">
+                <figcaption className="text-sm italic text-text-tertiary text-center">
                   {image.caption}
                 </figcaption>
               )}

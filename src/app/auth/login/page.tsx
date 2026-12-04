@@ -32,15 +32,18 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md">
-        <h1 className="text-3xl font-bold text-text-primary mb-8 text-center">
-          Login
-        </h1>
+    <div className="flex min-h-[calc(100dvh-4rem)] items-center justify-center px-4 py-10 sm:py-16">
+      <div className="surface w-full max-w-md rounded-3xl p-6 sm:p-9 shadow-raised">
+        <div className="mb-8 text-center">
+          <h1 className="text-4xl text-text-primary mb-2">
+            Log in
+          </h1>
+          <p className="text-text-secondary">Welcome back. Pick up where you left off.</p>
+        </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-5">
           {error && (
-            <div className="p-3 rounded bg-error-bg text-error text-sm">
+            <div className="p-3 rounded-xl border border-error/30 bg-error-bg text-error text-sm" role="alert">
               {error}
             </div>
           )}
@@ -55,6 +58,7 @@ export default function LoginPage() {
               }
             }}
             placeholder="Enter your email"
+            autoComplete="email"
             required
             maxLength={AUTH_LIMITS.EMAIL_MAX_LENGTH}
           />
@@ -69,25 +73,26 @@ export default function LoginPage() {
               }
             }}
             placeholder="Enter your password"
+            autoComplete="current-password"
             required
             maxLength={AUTH_LIMITS.PASSWORD_MAX_LENGTH}
           />
 
-          <Button type="submit" variant="primary" size="lg" className="w-full">
-            Login
+          <Button type="submit" variant="primary" size="lg" className="w-full mt-2">
+            Log in
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-text-secondary">
+        <p className="mt-7 border-t border-border pt-6 text-center text-sm text-text-secondary">
           Don&apos;t have an account?{" "}
           <Link
             href="/auth/register"
-            className="text-accent-primary hover:text-accent-primary-hover transition-colors"
+            className="link-accent font-semibold"
           >
             Create Account
           </Link>
         </p>
       </div>
-    </main>
+    </div>
   );
 }

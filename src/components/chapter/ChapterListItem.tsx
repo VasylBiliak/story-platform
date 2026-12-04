@@ -28,14 +28,15 @@ export function ChapterListItem({ chapter, bookSlug, isSelected = false, onToggl
               type="checkbox"
               checked={isSelected}
               onChange={() => onToggle?.(chapter.id)}
-              className="w-5 h-5 rounded border-border text-accent-primary focus:ring-accent-primary cursor-pointer"
+              className="w-5 h-5 cursor-pointer"
               onClick={(e) => e.stopPropagation()}
               aria-label={`Select chapter ${chapter.title}`}
             />
           ) : null}
         </div>
 
-        <div className="w-12 h-12 flex-shrink-0 rounded-md overflow-hidden border border-border">
+        <div className="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 rounded-lg overflow-hidden border border-border bg-bg-tertiary">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={imageUrl}
             alt={firstImage?.caption || chapter.title}
@@ -44,11 +45,14 @@ export function ChapterListItem({ chapter, bookSlug, isSelected = false, onToggl
         </div>
 
         <div
-          className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${
+          className={`hidden sm:flex flex-shrink-0 w-10 h-10 rounded-full items-center justify-center ${
             chapter.isFree
               ? "bg-status-success-bg text-status-success"
-              : "bg-status-warning-bg text-status-warning"
+              : chapter.purchased
+                ? "bg-accent-buy/15 text-accent-buy"
+                : "bg-amethyst-royal/60 text-accent-primary-hover"
           }`}
+          aria-hidden="true"
         >
         {chapter.isFree ? (
           <BookOpenIcon className="w-5 h-5" />
@@ -61,17 +65,17 @@ export function ChapterListItem({ chapter, bookSlug, isSelected = false, onToggl
         </div>
 
         <div className="flex-1 min-w-0">
-          <h3 className="font-medium group-hover:text-accent-primary transition-colors truncate">
+          <h3 className="font-semibold text-text-primary group-hover:text-accent-primary-hover transition-colors truncate">
             {chapter.title}
           </h3>
 
           {/* Tags - publicly visible */}
           {chapter.tags && chapter.tags.length > 0 && (
-            <div className="flex flex-wrap gap-1.5 mt-2">
+            <div className="flex flex-wrap gap-1.5 mt-1.5">
               {chapter.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-bg-secondary text-text-tertiary border border-border whitespace-nowrap"
+                  className="inline-flex items-center px-2 py-0.5 rounded-full text-[0.6875rem] font-medium bg-amethyst-royal/45 text-text-secondary border border-border whitespace-nowrap"
                 >
                   {tag}
                 </span>
@@ -79,18 +83,19 @@ export function ChapterListItem({ chapter, bookSlug, isSelected = false, onToggl
             </div>
           )}
 
-          <div className="flex items-center gap-2 mt-2 flex-wrap">
+          <div className="flex items-center gap-2 mt-1.5 flex-wrap">
             {chapter.purchased ? (
               <PurchasedBadge />
             ) : (
               <span
-                className={`text-xs font-medium px-2 py-0.5 rounded-full ${
+                className={`inline-flex items-center gap-1 text-xs font-semibold px-2 py-0.5 rounded-full ${
                   chapter.isFree
                     ? "bg-status-success-bg text-status-success"
-                    : "bg-status-warning-bg text-status-warning"
+                    : "bg-amethyst-royal/60 text-accent-primary-hover"
                 }`}
               >
-                {chapter.isFree ? "FREE" : "LOCKED"}
+                {!chapter.isFree && <LockIcon className="w-3 h-3 sm:hidden" />}
+                {chapter.isFree ? "Free" : "Locked"}
               </span>
             )}
           </div>
@@ -98,13 +103,13 @@ export function ChapterListItem({ chapter, bookSlug, isSelected = false, onToggl
       </div>
 
       {!chapter.isFree && !chapter.purchased && chapter.finalPrice !== undefined && (
-        <div className="text-right flex-shrink-0 ml-3">
-          <div className="text-sm font-semibold text-accent-primary">
+        <div className="text-right flex-shrink-0 ml-2 sm:ml-3">
+          <div className="text-base font-semibold text-accent-buy tabular-nums">
             ${chapter.finalPrice.toFixed(2)}
           </div>
 
-          {chapter.discount && chapter.discount > 0 && chapter.price && (
-            <div className="text-xs text-text-tertiary">
+          {!!chapter.discount && chapter.discount > 0 && !!chapter.price && (
+            <div className="text-xs text-text-tertiary tabular-nums">
               <span className="line-through">
                 ${chapter.price.toFixed(2)}
               </span>
@@ -115,11 +120,17 @@ export function ChapterListItem({ chapter, bookSlug, isSelected = false, onToggl
     </>
   );
 
+  const rowClass = `group flex items-center justify-between gap-2 p-3 sm:p-4 rounded-xl border transition-[border-color,background-color,box-shadow] duration-200`;
+
   if (showCheckbox) {
     return (
-      <div className="group flex items-center justify-between p-3 sm:p-4 rounded-lg border border-border
-      transition-all duration-200 hover:border-accent-primary-hover hover:shadow-sm cursor-pointer gap-2"
-      onClick={() => onToggle?.(chapter.id)}
+      <div
+        className={`${rowClass} cursor-pointer ${
+          isSelected
+            ? "border-accent-primary/60 bg-accent-strong/15 shadow-[0_0_0_1px_rgb(165_109_226/0.25)]"
+            : "border-border bg-bg-secondary/60 hover:border-border-hover hover:bg-bg-secondary"
+        }`}
+        onClick={() => onToggle?.(chapter.id)}
       >
         {content}
       </div>
@@ -129,8 +140,7 @@ export function ChapterListItem({ chapter, bookSlug, isSelected = false, onToggl
   return (
     <Link
       href={`/book/${bookSlug}/chapter/${chapter.slug}`}
-      className="group flex items-center justify-between p-3 sm:p-4 rounded-lg border border-border
-      transition-all duration-200 hover:border-accent-primary-hover hover:shadow-sm gap-2"
+      className={`${rowClass} border-border bg-bg-secondary/60 hover:border-accent-primary/50 hover:bg-bg-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary`}
     >
       {content}
     </Link>

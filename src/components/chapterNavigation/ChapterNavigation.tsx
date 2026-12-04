@@ -62,14 +62,14 @@ const NavButton = ({
   children: React.ReactNode;
 }) => {
   const base =
-    'px-4 py-2 border rounded-lg inline-flex items-center gap-1 transition';
+    'min-h-10 min-w-10 px-3 sm:px-4 border rounded-xl inline-flex items-center justify-center gap-1.5 text-sm font-medium transition-colors';
 
   const styles = disabled
     ? 'border-border text-text-tertiary/50 cursor-not-allowed pointer-events-none'
-    : 'border-border text-text-secondary hover:text-text-primary hover:border-border-hover';
+    : 'border-border text-text-secondary hover:text-text-primary hover:border-accent-primary/50 hover:bg-amethyst-royal/40';
 
   if (disabled || !href) {
-    return <span className={`${base} ${styles}`}>{children}</span>;
+    return <span className={`${base} ${styles}`} aria-disabled="true">{children}</span>;
   }
 
   return (
@@ -113,39 +113,41 @@ export function ChapterNavigation({ chapters, currentSlug, bookId }: Props) {
   };
 
   const baseLinkClass =
-    'px-3 py-1.5 text-sm rounded-md border border-border hover:text-accent-primary hover:border-accent-primary transition';
+    'min-h-10 min-w-10 px-2 inline-flex items-center justify-center text-sm rounded-lg border border-transparent text-text-secondary tabular-nums hover:text-text-primary hover:border-border-hover hover:bg-amethyst-royal/40 transition-colors';
 
   const activeLinkClass =
-    'px-3 py-1.5 text-sm rounded-md border border-accent-primary text-accent-primary font-medium';
+    'min-h-10 min-w-10 px-2 inline-flex items-center justify-center text-sm rounded-lg border border-accent-primary/60 bg-accent-strong bg-action text-text-on-accent font-semibold tabular-nums';
 
   return (
-    <div className="mt-4 mb-4 bg-bg-secondary border border-border rounded-xl p-4 sm:p-6">
-      <div className="flex items-center justify-between gap-4 flex-wrap">
+    <nav className="my-4 rounded-2xl border border-border bg-bg-secondary/70 p-2.5 sm:p-3" aria-label="Chapter navigation">
+      <div className="flex items-center justify-between gap-2 sm:gap-4">
         <div>
           <NavButton
             href={`/book/${bookId}/chapter/${prevChapter?.slug}`}
             disabled={!prevChapter}
           >
-            <span>←</span>
-            <span className="hidden sm:inline text-text-primary">Prev</span>
+            <span aria-hidden="true">←</span>
+            <span className="hidden sm:inline">Previous</span>
+            <span className="sr-only sm:hidden">Previous chapter</span>
           </NavButton>
         </div>
 
-        <div className="flex items-center gap-1.5 flex-wrap justify-center">
+        <div className="flex min-w-0 items-center gap-1 flex-wrap justify-center">
           {visiblePages.map((item, idx) => {
             if (item === 'ellipsis') {
               return (
                 <span
                   key={`ellipsis-${idx}`}
-                  className="px-2 py-1.5 text-sm text-text-tertiary select-none"
+                  className="px-0.5 text-sm text-text-tertiary select-none"
                 >
                             {totalChapters > 5 && (
             <input
               type="text"
               inputMode="numeric"
               pattern="[0-9]*"
-              placeholder="..."
-              className="w-12 px-1 py-1.5 bg-bg-primary border border-border rounded-md text-center text-sm text-text-primary outline-none focus:border-accent-primary transition"
+              placeholder="…"
+              aria-label="Go to chapter number"
+              className="field field-sm w-12 min-h-10 px-1 text-center"
               onChange={(e) => {
                 e.target.value = e.target.value.replace(/\D/g, '');
               }}
@@ -187,11 +189,12 @@ export function ChapterNavigation({ chapters, currentSlug, bookId }: Props) {
             disabled={!nextChapter}
           >
             <span className="hidden sm:inline">Next</span>
-            <span>→</span>
+            <span className="sr-only sm:hidden">Next chapter</span>
+            <span aria-hidden="true">→</span>
           </NavButton>
         </div>
       </div>
-    </div>
+    </nav>
   );
 }
 

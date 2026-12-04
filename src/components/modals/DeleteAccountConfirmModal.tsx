@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui";
+import { Button, Modal } from "@/components/ui";
 
 interface Props {
   isOpen: boolean;
@@ -25,27 +25,18 @@ export function DeleteAccountConfirmModal({ isOpen, onConfirm, onCancel }: Props
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
-      {/* Overlay */}
-      <div
-        className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-        onClick={onCancel}
-      />
-
-      {/* Modal */}
-      <div className="relative bg-bg-primary border border-border rounded-xl shadow-xl p-6 m-4 max-w-md w-full">
-        <h2 className="text-xl font-bold text-text-primary mb-2">Permanent Account Deletion</h2>
-        
-        <div className="space-y-4 mb-6">
-          <p className="text-text-secondary">
-            This action cannot be undone.
-          </p>
-          
-          <p className="text-text-secondary">
+    <Modal
+      isOpen={isOpen}
+      onClose={isDeleting ? () => {} : onCancel}
+      title="Permanent account deletion"
+      description="This action cannot be undone."
+    >
+      <div className="space-y-4 mb-6">
+        <div className="rounded-xl border border-error/30 bg-error-bg p-4">
+          <p className="text-text-primary text-sm font-medium mb-2">
             All of your data will be permanently deleted, including:
           </p>
-
-          <ul className="text-text-secondary space-y-1 pl-4 list-disc">
+          <ul className="text-text-secondary text-sm space-y-1 pl-4 list-disc marker:text-error">
             <li>Account information</li>
             <li>Books</li>
             <li>Chapters</li>
@@ -54,48 +45,41 @@ export function DeleteAccountConfirmModal({ isOpen, onConfirm, onCancel }: Props
             <li>Profile data</li>
             <li>Any other data associated with your account</li>
           </ul>
-
-          <p className="text-text-secondary font-medium">
-            This deletion is permanent and cannot be reversed.
-          </p>
-        </div>
-
-        <div className="flex items-start gap-3 mb-6">
-          <input
-            type="checkbox"
-            id="confirm-checkbox"
-            checked={isConfirmed}
-            onChange={(e) => setIsConfirmed(e.target.checked)}
-            className="mt-1 w-4 h-4 rounded border-border bg-bg-primary text-accent-primary focus:ring-accent-primary"
-          />
-          <label
-            htmlFor="confirm-checkbox"
-            className="text-text-secondary text-sm"
-          >
-            I understand that this action is permanent.
-          </label>
-        </div>
-
-        <div className="flex gap-3 justify-end">
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={onCancel}
-            disabled={isDeleting}
-          >
-            Cancel
-          </Button>
-          <Button
-            variant="primary"
-            size="sm"
-            onClick={handleConfirm}
-            disabled={!isConfirmed || isDeleting}
-            className="bg-error hover:bg-error-hover text-white"
-          >
-            {isDeleting ? "Deleting..." : "Delete Account Permanently"}
-          </Button>
         </div>
       </div>
-    </div>
+
+      <label
+        htmlFor="confirm-checkbox"
+        className="flex items-start gap-3 mb-6 cursor-pointer text-text-secondary text-sm min-h-11"
+      >
+        <input
+          type="checkbox"
+          id="confirm-checkbox"
+          checked={isConfirmed}
+          onChange={(e) => setIsConfirmed(e.target.checked)}
+          className="mt-0.5 w-5 h-5 shrink-0 cursor-pointer"
+        />
+        <span>I understand that this action is permanent.</span>
+      </label>
+
+      <div className="flex flex-col-reverse sm:flex-row gap-3 sm:justify-end">
+        <Button
+          type="button"
+          variant="ghost"
+          onClick={onCancel}
+          disabled={isDeleting}
+        >
+          Cancel
+        </Button>
+        <Button
+          type="button"
+          variant="danger"
+          onClick={handleConfirm}
+          disabled={!isConfirmed || isDeleting}
+        >
+          {isDeleting ? "Deleting..." : "Delete account permanently"}
+        </Button>
+      </div>
+    </Modal>
   );
 }

@@ -30,31 +30,53 @@ const faqData = [
   }
 ];
 
-function FAQItem({ question, answer }: { question: string; answer: string }) {
+function FAQItem({ id, question, answer }: { id: number; question: string; answer: string }) {
   const [isOpen, setIsOpen] = useState(false);
+  const panelId = `faq-panel-${id}`;
+  const buttonId = `faq-button-${id}`;
 
   return (
-    <div className="border-l-4 border-accent-primary pl-6 transition-all">
-      <h2 
-        className="text-xl font-semibold text-text-primary mb-2 cursor-pointer flex justify-between items-center select-none hover:text-accent-primary transition-colors group"
-        onClick={() => setIsOpen(!isOpen)}
-      >
-        {question}
-        <span className={`transform transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}>
-          <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-          </svg>
-        </span>
+    <div className="border-b border-border last:border-b-0">
+      <h2 className="font-sans text-base sm:text-lg font-semibold">
+        <button
+          id={buttonId}
+          type="button"
+          aria-expanded={isOpen}
+          aria-controls={panelId}
+          onClick={() => setIsOpen(!isOpen)}
+          className={`group flex w-full min-h-16 items-center justify-between gap-4 px-5 py-4 text-left transition-colors sm:px-6 focus:outline-none focus-visible:bg-amethyst-royal/30 ${
+            isOpen ? "text-text-primary" : "text-text-secondary hover:text-text-primary"
+          }`}
+        >
+          {question}
+          <span
+            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-[transform,border-color,background-color] duration-300 ${
+              isOpen
+                ? "rotate-180 border-accent-primary/60 bg-accent-strong/30 text-accent-primary-hover"
+                : "border-border text-text-tertiary group-hover:border-border-hover"
+            }`}
+            aria-hidden="true"
+          >
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+            </svg>
+          </span>
+        </button>
       </h2>
-      
-      <div 
-        className={`overflow-hidden transition-all duration-300 ease-in-out ${
-          isOpen ? "max-h-96 opacity-100 mb-6" : "max-h-0 opacity-0"
+
+      <div
+        id={panelId}
+        role="region"
+        aria-labelledby={buttonId}
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         }`}
       >
-        <p className="text-text-secondary leading-relaxed">
-          {answer}
-        </p>
+        <div className="overflow-hidden">
+          <p className="px-5 pb-6 text-text-secondary leading-relaxed sm:px-6 max-w-[68ch]">
+            {answer}
+          </p>
+        </div>
       </div>
     </div>
   );
@@ -62,20 +84,24 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
 
 export default function FAQPage() {
   return (
-    <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <h1 className="text-3xl sm:text-4xl font-bold text-text-primary mb-12">
-        Frequently Asked Questions
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-20 lg:px-8">
+      <h1 className="mb-4 text-4xl text-text-primary sm:text-6xl">
+        Frequently asked questions
       </h1>
-      
-      <div className="flex flex-col gap-8">
+      <p className="mb-10 text-text-secondary sm:text-lg">
+        Answers about reading, buying chapters, and publishing your own books.
+      </p>
+
+      <div className="surface overflow-hidden rounded-2xl">
         {faqData.map((item) => (
-          <FAQItem 
-            key={item.id} 
-            question={item.question} 
-            answer={item.answer} 
+          <FAQItem
+            key={item.id}
+            id={item.id}
+            question={item.question}
+            answer={item.answer}
           />
         ))}
       </div>
-    </main>
+    </div>
   );
 }

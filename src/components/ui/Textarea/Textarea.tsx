@@ -1,6 +1,6 @@
 "use client";
 
-import React, { forwardRef } from "react";
+import React, { forwardRef, useId } from "react";
 
 interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {
   label?: string;
@@ -21,42 +21,52 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       className = "",
       value,
       rows = 4,
+      id,
       ...props
     },
     ref
   ) => {
+    const generatedId = useId();
+    const textareaId = id ?? generatedId;
+    const messageId = `${textareaId}-message`;
     const characterCount = typeof value === "string" ? value.length : 0;
+    const hasMessage = Boolean(error || helperText);
 
     return (
       <div className="w-full">
         {label && (
-          <label className="block text-sm text-text-secondary mb-1">
-            {label}
-            {props.required && <span className="text-accent-primary ml-1">*</span>}
+          <label htmlFor={textareaId} className="field-label flex items-baseline justify-between gap-2">
+            <span>
+              {label}
+              {props.required && <span className="text-accent-primary ml-1" aria-hidden="true">*</span>}
+            </span>
             {showCharacterCount && maxLength && (
-              <span className="text-text-tertiary ml-1">
-                ({characterCount}/{maxLength})
+              <span className="text-xs font-normal text-text-tertiary tabular-nums">
+                {characterCount}/{maxLength}
               </span>
             )}
           </label>
         )}
         <textarea
           ref={ref}
+          id={textareaId}
           value={value}
           maxLength={maxLength}
           rows={rows}
-          className={`
-            w-full px-3 py-2 bg-bg-primary border rounded-md text-text-primary 
-            placeholder-text-tertiary outline-none transition resize-vertical
-            focus:border-accent-primary
-            ${error ? "border-error focus:border-error" : "border-border"}
-            ${className}
-          `}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={hasMessage ? messageId : undefined}
+          className={`field ${className}`}
           {...props}
         />
-        {error && <p className="mt-1 text-sm text-error">{error}</p>}
+        {error && (
+          <p id={messageId} className="mt-1.5 text-sm text-error" role="alert">
+            {error}
+          </p>
+        )}
         {helperText && !error && (
-          <p className="mt-1 text-sm text-text-tertiary">{helperText}</p>
+          <p id={messageId} className="mt-1.5 text-sm text-text-tertiary">
+            {helperText}
+          </p>
         )}
       </div>
     );

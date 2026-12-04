@@ -33,15 +33,18 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md">
-        <h1 className="text-3xl font-bold text-text-primary mb-8 text-center">
-          Create Account
-        </h1>
+    <div className="flex min-h-[calc(100dvh-4rem)] items-center justify-center px-4 py-10 sm:py-16">
+      <div className="surface w-full max-w-md rounded-3xl p-6 sm:p-9 shadow-raised">
+        <div className="mb-8 text-center">
+          <h1 className="text-4xl text-text-primary mb-2">
+            Create account
+          </h1>
+          <p className="text-text-secondary">Read free chapters, unlock premium stories, and publish your own.</p>
+        </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-5">
           {error && (
-            <div className="p-3 rounded bg-error-bg text-error text-sm">
+            <div className="p-3 rounded-xl border border-error/30 bg-error-bg text-error text-sm" role="alert">
               {error}
             </div>
           )}
@@ -56,6 +59,7 @@ export default function RegisterPage() {
               }
             }}
             placeholder="Enter your pseudonym"
+            autoComplete="nickname"
             required
             maxLength={AUTH_LIMITS.PSEUDONYM_MAX_LENGTH}
           />
@@ -70,6 +74,7 @@ export default function RegisterPage() {
               }
             }}
             placeholder="Enter your email"
+            autoComplete="email"
             required
             maxLength={AUTH_LIMITS.EMAIL_MAX_LENGTH}
           />
@@ -84,25 +89,26 @@ export default function RegisterPage() {
               }
             }}
             placeholder="Create a password"
+            autoComplete="new-password"
             required
             maxLength={AUTH_LIMITS.PASSWORD_MAX_LENGTH}
           />
 
-          <Button type="submit" variant="primary" size="lg" className="w-full">
+          <Button type="submit" variant="primary" size="lg" className="w-full mt-2">
             Create Account
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-text-secondary">
+        <p className="mt-7 border-t border-border pt-6 text-center text-sm text-text-secondary">
           Already have an account?{" "}
           <Link
             href="/auth/login"
-            className="text-accent-primary hover:text-accent-primary-hover transition-colors"
+            className="link-accent font-semibold"
           >
-            Login
+            Log in
           </Link>
         </p>
       </div>
-    </main>
+    </div>
   );
 }

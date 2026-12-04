@@ -14,7 +14,7 @@ export function SelectedValues({ values, className = "mt-2" }: SelectedValuesPro
       {values.map((value) => (
         <span
           key={value}
-          className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-bg-secondary text-text-secondary border border-border whitespace-nowrap"
+          className="chip"
         >
           {value}
         </span>

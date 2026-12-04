@@ -60,22 +60,32 @@ export function FilterDropdown({
     ? options.filter((option) => option.toLowerCase().includes(normalizedQuery))
     : options;
 
-  const headerClassName = `flex items-center justify-between w-full sm:w-64 px-4 py-2.5 bg-bg-primary border border-border rounded-lg text-left transition-colors ${
-    isOpen ? "border-accent-primary" : "hover:border-accent-primary-hover"
+  const headerClassName = `flex items-center justify-between gap-2 w-full sm:w-64 min-h-11 px-3.5 py-2 bg-bg-sunken border rounded-xl text-left transition-[border-color,box-shadow] duration-150 focus:outline-none focus-visible:border-accent-primary focus-visible:ring-3 focus-visible:ring-accent-primary/25 ${
+    isOpen
+      ? "border-accent-primary ring-3 ring-accent-primary/20"
+      : "border-border hover:border-border-hover"
   } ${disabled ? "opacity-50 cursor-not-allowed" : ""}`;
 
   const selectedCount = selected.length > 0 && (
-    <span className={`text-xs font-medium ${selected.length >= maxSelections ? 'text-amber-600' : 'text-accent-primary'}`}>
-      ({selected.length}/{maxSelections})
+    <span
+      className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums ${
+        selected.length >= maxSelections
+          ? "bg-warning-bg text-warning"
+          : "bg-accent-primary/15 text-accent-primary-hover"
+      }`}
+      aria-label={`${selected.length} of ${maxSelections} selected`}
+    >
+      {selected.length}/{maxSelections}
     </span>
   );
 
   const chevron = (
     <svg
-      className={`w-4 h-4 text-text-tertiary transition-transform ${isOpen ? "rotate-180" : ""}`}
+      className={`w-4 h-4 shrink-0 text-text-tertiary transition-transform duration-200 ${isOpen ? "rotate-180 text-accent-primary" : ""}`}
       fill="none"
       viewBox="0 0 24 24"
       stroke="currentColor"
+      aria-hidden="true"
     >
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
     </svg>
@@ -103,12 +113,13 @@ export function FilterDropdown({
             autoFocus
             className="flex-1 min-w-0 bg-transparent text-sm text-text-primary placeholder-text-tertiary outline-none"
           />
-          <div className="flex items-center gap-2 ml-2">
+          <div className="flex items-center gap-1.5">
             {selectedCount}
             <button
               type="button"
               onClick={closeDropdown}
               aria-label={`Close ${label.toLowerCase()} list`}
+              className="-mr-1.5 flex h-8 w-8 items-center justify-center rounded-lg hover:bg-amethyst-royal/40"
             >
               {chevron}
             </button>
@@ -127,7 +138,7 @@ export function FilterDropdown({
           className={headerClassName}
         >
           <div className="flex items-center gap-2 flex-1 min-w-0">
-            <span className="text-sm font-medium text-text-secondary truncate">
+            <span className="text-[0.9375rem] font-medium text-text-primary truncate">
               {label}
             </span>
             {selectedCount}
@@ -138,9 +149,9 @@ export function FilterDropdown({
 
       {isOpen && (
         // Padding instead of margin so the gap below the header still counts as inside the dropdown
-        <div className="absolute z-50 w-full sm:w-64 pt-2">
-          <div className="bg-bg-primary border border-border rounded-lg shadow-lg max-h-64 overflow-y-auto">
-            <div className="p-2">
+        <div className="absolute left-0 z-50 w-full sm:w-64 max-w-[calc(100vw-2rem)] pt-2">
+          <div className="animate-panel-in overflow-y-auto overscroll-contain rounded-xl border border-border-hover bg-bg-secondary bg-(image:--gradient-surface) shadow-raised max-h-[min(18rem,55vh)]">
+            <div className="p-1.5">
               {selected.length > 0 && (
                 <button
                   type="button"
@@ -148,15 +159,15 @@ export function FilterDropdown({
                     onClear();
                     closeDropdown();
                   }}
-                  className="w-full text-xs text-accent-primary hover:text-accent-primary-hover py-1.5 px-2 rounded transition-colors"
+                  className="mb-1 flex w-full min-h-9 items-center justify-center rounded-lg border-b border-border text-xs font-semibold text-accent-primary transition-colors hover:bg-amethyst-royal/40 hover:text-accent-primary-hover"
                 >
                   Clear all
                 </button>
               )}
               {options.length === 0 ? (
-                <p className="text-sm text-text-tertiary py-2 px-2">No options available</p>
+                <p className="text-sm text-text-tertiary py-3 px-3">No options available</p>
               ) : visibleOptions.length === 0 ? (
-                <p className="text-sm text-text-tertiary py-2 px-2">No matching {label.toLowerCase()} found</p>
+                <p className="text-sm text-text-tertiary py-3 px-3">No matching {label.toLowerCase()} found</p>
               ) : (
                 visibleOptions.map((option) => {
                   const isSelected = selected.includes(option);
@@ -171,18 +182,19 @@ export function FilterDropdown({
                         }
                       }}
                       disabled={!canSelect && !isSelected}
-                      className={`w-full text-left px-3 py-2 rounded-md transition-colors text-sm ${
+                      aria-pressed={isSelected}
+                      className={`w-full min-h-11 sm:min-h-9 text-left px-2.5 py-1.5 rounded-lg transition-colors text-sm ${
                         isSelected
-                          ? "bg-accent-primary text-white"
-                          : "text-text-secondary hover:bg-bg-secondary"
-                      } ${!canSelect && !isSelected ? "opacity-50 cursor-not-allowed" : ""}`}
+                          ? "bg-accent-strong/35 text-text-primary"
+                          : "text-text-secondary hover:bg-amethyst-royal/45 hover:text-text-primary"
+                      } ${!canSelect && !isSelected ? "opacity-45 cursor-not-allowed hover:bg-transparent" : ""}`}
                     >
-                      <div className="flex items-center gap-2">
-                        <div className={`w-4 h-4 rounded border flex items-center justify-center ${
-                          isSelected ? "bg-white border-white" : "border-border"
+                      <div className="flex items-center gap-2.5">
+                        <div className={`w-4.5 h-4.5 shrink-0 rounded-md border flex items-center justify-center transition-colors ${
+                          isSelected ? "bg-accent-strong border-accent-primary" : "border-amethyst-lavender/35 bg-bg-sunken"
                         }`}>
                           {isSelected && (
-                            <svg className="w-3 h-3 text-accent-primary" fill="currentColor" viewBox="0 0 20 20">
+                            <svg className="w-3 h-3 text-text-on-accent" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
                               <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                             </svg>
                           )}

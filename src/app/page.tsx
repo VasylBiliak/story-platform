@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <main>
+    <>
       <Hero />
       <Library />
-    </main>
+    </>
   );
 }

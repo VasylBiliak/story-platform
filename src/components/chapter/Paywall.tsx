@@ -55,59 +55,51 @@ export function Paywall({ chapter }: PaywallProps) {
   const preview = previewParagraphs.join('\n\n');
 
   return (
-    <div className="rounded-xl border border-border overflow-hidden">
+    <div className="overflow-hidden">
       {/* Preview Content - Faded */}
       {preview && (
-        <div className="p-8 relative">
-          <div className="prose prose-lg max-w-none opacity-50">
+        <div className="relative px-5 pt-8 sm:px-10 sm:pt-12">
+          <div className="reading opacity-60">
             {preview.split('\n\n').map((paragraph, index) => (
-              <p
-                key={index}
-                className="leading-relaxed mb-4 text-lg"
-              >
+              <p key={index}>
                 {paragraph}
               </p>
             ))}
           </div>
           {/* Fade gradient */}
-          <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-bg-secondary to-transparent" />
+          <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-bg-secondary via-bg-secondary/80 to-transparent" />
         </div>
       )}
 
       {/* Paywall CTA */}
-      <div className="rounded-xl p-6 text-center">
-        <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
-          <LockIcon className="w-6 h-6 text-status-warning" />
+      <div className="relative px-5 pb-10 pt-8 text-center sm:px-10 sm:pb-12">
+        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full border border-accent-buy/40 bg-accent-buy/10">
+          <LockIcon className="h-6 w-6 text-accent-buy" />
         </div>
-        <h3 className="text-lg font-bold mb-2">
+        <h3 className="font-display text-2xl sm:text-3xl text-text-primary mb-2">
           This chapter is locked
         </h3>
-        <p className="mb-4 text-text-secondary">
-          Purchase this chapter to continue reading
+        <p className="mb-6 text-text-secondary">
+          Purchase this chapter to continue reading.
         </p>
         {error && (
-          <div className="mb-4 p-3 bg-status-error-bg text-status-error rounded-lg text-sm">
+          <div className="mx-auto mb-5 max-w-md p-3 rounded-xl border border-error/30 bg-status-error-bg text-status-error text-sm" role="alert">
             {error}
           </div>
         )}
         <button
+          type="button"
           onClick={handlePurchase}
           disabled={isLoading}
-          className="inline-flex items-center justify-center text-lg 
-                      cursor-pointer overflow-hidden border-2 border-accent-primary 
-                      px-8 py-4 tracking-[0.15em] text-accent-primary transition-all 
-                      duration-200 
-                      hover:bg-accent-primary hover:text-bg-primary hover:border-accent-primary
-                      active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed
-                      focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
+          className="inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-3 rounded-xl border border-amethyst-lavender/20 bg-accent-strong bg-action px-8 text-base font-semibold text-text-on-accent shadow-[0_14px_32px_-14px_rgb(112_56_165/0.95)] transition-[background-color,box-shadow,transform] duration-200 hover:bg-none hover:bg-accent-strong-hover active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
         >
           {isLoading ? (
             'Processing...'
           ) : (
             <>
               Buy for ${(chapter.finalPrice || 0).toFixed(2)}
-              {chapter.price && chapter.discount && chapter.discount > 0 && (
-                <span className="ml-2 text-sm line-through text-accent-primary">
+              {!!chapter.price && !!chapter.discount && chapter.discount > 0 && (
+                <span className="text-sm font-normal line-through text-amethyst-lavender/80">
                   ${chapter.price.toFixed(2)}
                 </span>
               )}
@@ -115,7 +107,7 @@ export function Paywall({ chapter }: PaywallProps) {
           )}
         </button>
         <p className="mt-4 text-xs text-text-tertiary">
-          Secure payment powered by Stripe • Instant access after purchase
+          Secure payment powered by Stripe. Instant access after purchase.
         </p>
       </div>
     </div>

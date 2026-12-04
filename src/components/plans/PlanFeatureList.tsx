@@ -6,13 +6,14 @@ interface PlanFeatureListProps {
 
 export function PlanFeatureList({ features }: PlanFeatureListProps) {
   return (
-    <ul className="space-y-2">
+    <ul className="space-y-3">
       {features.map((feature, index) => (
-        <li key={index} className="flex items-start text-text-secondary text-sm">
+        <li key={index} className="flex items-start gap-3 text-text-secondary text-[0.9375rem] leading-snug">
           <svg
-            className="w-4 h-4 mr-2 mt-0.5 flex-shrink-0 text-accent-tertiary"
+            className="w-5 h-5 p-0.5 flex-shrink-0 rounded-full bg-accent-strong/40 text-accent-primary-hover"
             fill="currentColor"
             viewBox="0 0 20 20"
+            aria-hidden="true"
           >
             <path
               fillRule="evenodd"

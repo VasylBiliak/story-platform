@@ -1,6 +1,6 @@
 "use client";
 
-import React, { forwardRef } from "react";
+import React, { forwardRef, useId } from "react";
 
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -20,41 +20,51 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
       maxLength,
       className = "",
       value,
+      id,
       ...props
     },
     ref
   ) => {
+    const generatedId = useId();
+    const inputId = id ?? generatedId;
+    const messageId = `${inputId}-message`;
     const characterCount = typeof value === "string" ? value.length : 0;
+    const hasMessage = Boolean(error || helperText);
 
     return (
       <div className="w-full">
         {label && (
-          <label className="block text-sm text-text-secondary mb-1">
-            {label}
-            {props.required && <span className="text-accent-primary ml-1">*</span>}
+          <label htmlFor={inputId} className="field-label flex items-baseline justify-between gap-2">
+            <span>
+              {label}
+              {props.required && <span className="text-accent-primary ml-1" aria-hidden="true">*</span>}
+            </span>
             {showCharacterCount && maxLength && (
-              <span className="text-text-tertiary ml-1">
-                ({characterCount}/{maxLength})
+              <span className="text-xs font-normal text-text-tertiary tabular-nums">
+                {characterCount}/{maxLength}
               </span>
             )}
           </label>
         )}
         <input
           ref={ref}
+          id={inputId}
           value={value}
           maxLength={maxLength}
-          className={`
-            w-full px-3 py-2 bg-bg-primary border rounded-md text-text-primary 
-            placeholder-text-tertiary outline-none transition
-            focus:border-accent-primary
-            ${error ? "border-error focus:border-error" : "border-border"}
-            ${className}
-          `}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={hasMessage ? messageId : undefined}
+          className={`field ${className}`}
           {...props}
         />
-        {error && <p className="mt-1 text-sm text-error">{error}</p>}
+        {error && (
+          <p id={messageId} className="mt-1.5 text-sm text-error" role="alert">
+            {error}
+          </p>
+        )}
         {helperText && !error && (
-          <p className="mt-1 text-sm text-text-tertiary">{helperText}</p>
+          <p id={messageId} className="mt-1.5 text-sm text-text-tertiary">
+            {helperText}
+          </p>
         )}
       </div>
     );

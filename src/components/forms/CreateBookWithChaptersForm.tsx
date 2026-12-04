@@ -248,10 +248,10 @@ export function CreateBookWithChaptersForm({ onCreate }: Props) {
     <form onSubmit={handleSubmit} className="space-y-8">
       {/* Book Section */}
       <div className="space-y-4">
-        <h3 className="text-lg font-bold text-text-primary">Book Details</h3>
+        <h3 className="font-display text-2xl text-text-primary">Book details</h3>
 
         <div>
-          <label htmlFor="book-title" className="block text-sm text-text-secondary mb-1">
+          <label htmlFor="book-title" className="field-label">
             Title *
           </label>
           <input
@@ -259,13 +259,13 @@ export function CreateBookWithChaptersForm({ onCreate }: Props) {
             type="text"
             value={form.book.title}
             onChange={(e) => updateBook("title", e.target.value)}
-            className="w-full px-3 py-2 bg-bg-primary border border-border rounded-md text-text-primary outline-none focus:border-accent-primary transition"
+            className="field"
             placeholder="Book title"
           />
         </div>
 
         <div>
-          <label htmlFor="book-author" className="block text-sm text-text-secondary mb-1">
+          <label htmlFor="book-author" className="field-label">
             Author *
           </label>
           <input
@@ -273,26 +273,26 @@ export function CreateBookWithChaptersForm({ onCreate }: Props) {
             type="text"
             value={form.book.author}
             onChange={(e) => updateBook("author", e.target.value)}
-            className="w-full px-3 py-2 bg-bg-primary border border-border rounded-md text-text-primary outline-none focus:border-accent-primary transition"
+            className="field"
             placeholder="Author name"
           />
         </div>
 
         <div>
-          <label htmlFor="book-description" className="block text-sm text-text-secondary mb-1">
+          <label htmlFor="book-description" className="field-label">
             Description
           </label>
           <textarea
             id="book-description"
             value={form.book.description}
             onChange={(e) => updateBook("description", e.target.value)}
-            className="w-full px-3 py-2 bg-bg-primary border border-border rounded-md text-text-primary outline-none focus:border-accent-primary transition min-h-[80px]"
+            className="field"
             placeholder="Book description"
           />
         </div>
 
         <div>
-          <label className="block text-sm text-text-secondary mb-2">
+          <label className="field-label">
             Genres <span className="text-text-tertiary">(up to {MAX_GENRES_PER_BOOK})</span>
           </label>
           <FilterDropdown
@@ -305,14 +305,14 @@ export function CreateBookWithChaptersForm({ onCreate }: Props) {
           />
           <SelectedValues values={form.book.genres} />
           {form.book.genres.length >= MAX_GENRES_PER_BOOK && (
-            <p className="text-xs text-amber-600">
+            <p className="mt-2 text-xs text-warning">
               Maximum number of genres reached ({MAX_GENRES_PER_BOOK}).
             </p>
           )}
         </div>
 
         <div>
-          <label className="block text-sm text-text-secondary mb-1">
+          <label className="field-label">
             Cover Image <span className="text-text-tertiary">(1 required, 2MB max)</span>
           </label>
           {form.book.cover ? (
@@ -320,23 +320,24 @@ export function CreateBookWithChaptersForm({ onCreate }: Props) {
               <img
                 src={form.book.cover}
                 alt="Book cover preview"
-                className="w-24 h-32 object-cover rounded-md border border-border"
+                className="w-28 h-40 object-cover rounded-lg border border-border shadow-card"
               />
               <button
                 type="button"
                 onClick={removeBookCover}
-                className="absolute top-1 right-1 w-6 h-6 bg-bg-primary/90 text-text-secondary hover:text-accent-primary rounded-full flex items-center justify-center text-sm transition"
+                className="absolute top-1.5 right-1.5 w-8 h-8 bg-bg-primary/85 backdrop-blur-sm border border-border text-text-secondary hover:text-error hover:border-error/50 rounded-full flex items-center justify-center text-base transition-colors"
+                aria-label="Remove cover"
                 title="Remove cover"
               >
                 ×
               </button>
             </div>
           ) : (
-            <label className="block w-full px-3 py-3 border border-dashed border-border rounded-md text-text-secondary hover:border-accent-primary hover:text-text-primary transition cursor-pointer text-center text-sm">
+            <label className="upload-zone">
               <input
                 type="file"
                 accept="image/*"
-                className="hidden"
+                className="sr-only"
                 onChange={(e) => handleBookCover(e.target.files)}
               />
               + Upload cover image
@@ -347,7 +348,7 @@ export function CreateBookWithChaptersForm({ onCreate }: Props) {
 
       {/* Chapters Section */}
       <div className="space-y-4">
-        <h3 className="text-lg font-bold text-text-primary">Chapters</h3>
+        <h3 className="font-display text-2xl text-text-primary">Chapters</h3>
 
         <AnimatePresence mode="popLayout">
           {form.chapters.map((chapter, index) => (
@@ -359,7 +360,7 @@ export function CreateBookWithChaptersForm({ onCreate }: Props) {
               // Clip only while collapsing, so the tag dropdown menu isn't cut off
               exit={{ opacity: 0, height: 0, marginBottom: 0, paddingTop: 0, paddingBottom: 0, overflow: "hidden" }}
               transition={{ duration: 0.2 }}
-              className="p-4 border border-border rounded-lg space-y-3"
+              className="p-4 sm:p-5 border border-border bg-bg-sunken/40 rounded-2xl space-y-4"
             >
               <div className="flex items-center justify-between">
                 <h4 className="text-text-primary font-semibold">
@@ -369,7 +370,7 @@ export function CreateBookWithChaptersForm({ onCreate }: Props) {
                   <button
                     type="button"
                     onClick={() => removeChapter(index)}
-                    className="text-xs text-text-tertiary hover:text-accent-primary transition"
+                    className="min-h-10 rounded-lg px-2 text-sm text-text-tertiary hover:bg-error-bg hover:text-error transition-colors"
                   >
                     Remove Chapter
                   </button>
@@ -379,7 +380,7 @@ export function CreateBookWithChaptersForm({ onCreate }: Props) {
               <div>
                 <label
                   htmlFor={`chapter-title-${index}`}
-                  className="block text-sm text-text-secondary mb-1"
+                  className="field-label"
                 >
                   Title *
                 </label>
@@ -391,7 +392,7 @@ export function CreateBookWithChaptersForm({ onCreate }: Props) {
                   onChange={(e) =>
                     updateChapter(index, "title", e.target.value)
                   }
-                  className="w-full px-3 py-2 bg-bg-primary border border-border rounded-md text-text-primary outline-none focus:border-accent-primary transition"
+                  className="field"
                   placeholder="Chapter title"
                 />
               </div>
@@ -399,7 +400,7 @@ export function CreateBookWithChaptersForm({ onCreate }: Props) {
               <div>
                 <label
                   htmlFor={`chapter-content-${index}`}
-                  className="block text-sm text-text-secondary mb-1"
+                  className="field-label"
                 >
                   Content *
                 </label>
@@ -409,25 +410,26 @@ export function CreateBookWithChaptersForm({ onCreate }: Props) {
                   onChange={(e) =>
                     updateChapter(index, "content", e.target.value)
                   }
-                  className="w-full px-3 py-2 bg-bg-primary border border-border rounded-md text-text-primary outline-none focus:border-accent-primary transition min-h-[100px]"
+                  className="field"
                   placeholder="Chapter content"
                 />
               </div>
 
               <div>
-                <label className="block text-sm text-text-secondary mb-1">
+                <label className="field-label">
                   Chapter Images <span className="text-text-tertiary">(up to 3)</span>
                 </label>
                 {chapter.images.length > 0 && (
-                  <div className="grid grid-cols-3 gap-3 mb-3">
+                  <div className="grid grid-cols-2 min-[480px]:grid-cols-3 gap-3 mb-3">
                     {chapter.images.map((img, i) => (
                       <div key={i} className="space-y-2">
                         <div className="relative group">
-                          <img src={getChapterImage(img.url)} alt={`Preview ${i + 1}`} className="w-full h-16 object-cover rounded-md border border-border" />
+                          <img src={getChapterImage(img.url)} alt={`Preview ${i + 1}`} className="w-full h-20 sm:h-24 object-cover rounded-lg border border-border" />
                           <button
                             type="button"
                             onClick={() => removeChapterImage(index, i)}
-                            className="absolute top-1 right-1 w-5 h-5 bg-bg-primary/80 text-text-secondary hover:text-accent-primary rounded-full flex items-center justify-center text-xs transition"
+                            className="absolute top-1 right-1 w-7 h-7 bg-bg-primary/85 backdrop-blur-sm border border-border text-text-secondary hover:text-error hover:border-error/50 rounded-full flex items-center justify-center text-sm transition-colors"
+                  aria-label="Remove image"
                             title="Remove image"
                           >
                             ×
@@ -438,19 +440,19 @@ export function CreateBookWithChaptersForm({ onCreate }: Props) {
                           value={img.caption}
                           onChange={(e) => updateChapterImageCaption(index, i, e.target.value)}
                           placeholder="Enter caption..."
-                          className="w-full px-2 py-1 text-xs bg-bg-primary border border-border rounded text-text-primary outline-none focus:border-accent-primary transition"
+                          className="field field-sm"
                         />
                       </div>
                     ))}
                   </div>
                 )}
                 {chapter.images.length < 3 && (
-                  <label className="block w-full px-3 py-2 border border-dashed border-border rounded-md text-text-secondary hover:border-accent-primary hover:text-text-primary transition cursor-pointer text-center text-sm">
+                  <label className="upload-zone">
                     <input
                       type="file"
                       accept="image/*"
                       multiple
-                      className="hidden"
+                      className="sr-only"
                       onChange={(e) => handleChapterImages(index, e.target.files)}
                     />
                     + Upload images (max 3, 2MB each)
@@ -459,7 +461,7 @@ export function CreateBookWithChaptersForm({ onCreate }: Props) {
               </div>
 
               <div>
-                <label className="block text-sm text-text-secondary mb-2">
+                <label className="field-label">
                   Chapter {index + 1} tags <span className="text-text-tertiary">(up to {MAX_TAGS_PER_CHAPTER})</span>
                 </label>
                 <FilterDropdown
@@ -481,7 +483,7 @@ export function CreateBookWithChaptersForm({ onCreate }: Props) {
                     onChange={(e) =>
                       updateChapter(index, "isFree", e.target.checked)
                     }
-                    className="w-4 h-4 accent-accent-primary"
+                    className="w-5 h-5 cursor-pointer"
                   />
                   <span className="text-sm text-text-secondary">
                     Free chapter
@@ -497,7 +499,7 @@ export function CreateBookWithChaptersForm({ onCreate }: Props) {
             type="button"
             onClick={addChapter}
             disabled={form.chapters.length >= 5}
-            className="w-full px-4 py-2 border border-border rounded-lg text-text-secondary hover:text-text-primary hover:border-accent-primary transition disabled:opacity-40 disabled:cursor-not-allowed"
+            className="w-full min-h-11 px-4 py-2 border border-dashed border-border rounded-xl text-text-secondary hover:text-text-primary hover:border-accent-primary/60 hover:bg-amethyst-royal/30 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
             + Add Chapter
           </button>
@@ -507,7 +509,7 @@ export function CreateBookWithChaptersForm({ onCreate }: Props) {
       <button
         type="submit"
         disabled={!isValid}
-        className="w-full px-4 py-2 rounded-lg btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full min-h-12 px-4 py-2 rounded-xl font-semibold btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
       >
         Create Book
       </button>

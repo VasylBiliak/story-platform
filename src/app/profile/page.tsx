@@ -153,9 +153,9 @@ export default function ProfilePage() {
 
   if (isLoading) {
     return (
-      <main className="min-h-screen flex items-center justify-center">
+      <div className="min-h-[60vh] flex items-center justify-center" aria-busy="true">
         <p className="text-text-secondary">Loading...</p>
-      </main>
+      </div>
     );
   }
 
@@ -206,38 +206,41 @@ export default function ProfilePage() {
   }));
 
   return (
-    <main className="min-h-screen px-4 sm:px-6 lg:px-8 py-12">
-      <div className="max-w-6xl mx-auto">
-        <h1 className="flex items-center justify-center text-3xl font-bold text-text-primary mb-8">
-          Profile
-        </h1>
+    <div className="px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <div className="max-w-site mx-auto">
+        <header className="mb-8 sm:mb-10">
+          <h1 className="text-4xl sm:text-5xl text-text-primary mb-2">
+            Your profile
+          </h1>
+          <p className="text-text-secondary sm:text-lg">Manage your account, plan and books.</p>
+        </header>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] gap-6 lg:gap-10 items-start">
           {/* Left Column - Account Info */}
-          <div className="lg:col-span-1 space-y-6">
+          <div className="space-y-5">
             {/* User Info Section */}
-            <div className="bg-bg-secondary border border-border rounded-xl p-6">
-              <h2 className="text-xl font-semibold text-text-primary mb-4">
+            <div className="surface rounded-2xl p-5 sm:p-6">
+              <h2 className="text-2xl text-text-primary mb-4">
                 Account Information
               </h2>
-              <div className="space-y-3">
+              <div className="space-y-4">
                 <div>
-                  <label className="text-sm text-text-tertiary">Email</label>
-                  <p className="text-text-primary font-medium">{user.email}</p>
+                  <p className="text-sm text-text-tertiary">Email</p>
+                  <p className="text-text-primary font-medium break-all">{user.email}</p>
                 </div>
                 
                 {/* Pseudonym Section */}
                 <div>
-                  <label className="text-sm text-text-tertiary">Pseudonym</label>
+                  <p className="text-sm text-text-tertiary">Pseudonym</p>
                   {isEditingPseudonym ? (
                     <form onSubmit={handlePseudonymUpdate} className="mt-2 space-y-3">
                       {pseudonymError && (
-                        <div className="p-3 rounded bg-error-bg text-error text-sm">
+                        <div className="p-3 rounded-xl border border-error/30 bg-error-bg text-error text-sm" role="alert">
                           {pseudonymError}
                         </div>
                       )}
                       {pseudonymSuccess && (
-                        <div className="p-3 rounded bg-success-bg text-success text-sm">
+                        <div className="p-3 rounded-xl border border-success/30 bg-success-bg text-success text-sm" role="status">
                           {pseudonymSuccess}
                         </div>
                       )}
@@ -273,8 +276,8 @@ export default function ProfilePage() {
                       </div>
                     </form>
                   ) : (
-                    <div className="flex items-center justify-between mt-1">
-                      <p className="text-text-primary font-medium">{user.name || 'Not set'}</p>
+                    <div className="flex items-center justify-between gap-3 mt-0.5">
+                      <p className="text-text-primary font-medium truncate">{user.name || 'Not set'}</p>
                       <Button
                         variant="ghost"
                         size="sm"
@@ -289,14 +292,14 @@ export default function ProfilePage() {
             </div>
 
             {/* Current Plan Section */}
-            <div className="bg-bg-secondary border border-border rounded-xl p-6">
-              <h2 className="text-xl font-semibold text-text-primary mb-4">
+            <div className="surface rounded-2xl p-5 sm:p-6">
+              <h2 className="text-2xl text-text-primary mb-4">
                 Current Plan
               </h2>
               <div className="space-y-4">
                 <div>
-                  <label className="text-sm text-text-tertiary">Plan</label>
-                  <p className="text-text-primary font-medium text-lg">
+                  <p className="text-sm text-text-tertiary">Plan</p>
+                  <p className="font-display text-3xl text-accent-buy">
                     {formatPlanName(user?.plan || "FREE")}
                   </p>
                 </div>
@@ -313,13 +316,13 @@ export default function ProfilePage() {
             </div>
 
             {/* Change Password Section */}
-            <div className="bg-bg-secondary border border-border rounded-xl p-6">
-              <h2 className="text-xl font-semibold text-text-primary mb-4">
+            <div className="surface rounded-2xl p-5 sm:p-6">
+              <h2 className="text-2xl text-text-primary mb-4">
                 Change Password
               </h2>
 
               {passwordError && (
-                <div className="p-3 rounded bg-error-bg text-error text-sm mb-4">
+                <div className="p-3 rounded-xl border border-error/30 bg-error-bg text-error text-sm mb-4" role="alert">
                   {passwordError}
                 </div>
               )}
@@ -361,8 +364,8 @@ export default function ProfilePage() {
             </div>
 
             {/* Logout Section */}
-            <div className="bg-bg-secondary border border-border rounded-xl p-6">
-              <h2 className="text-xl font-semibold text-text-primary mb-4">
+            <div className="surface rounded-2xl p-5 sm:p-6">
+              <h2 className="text-2xl text-text-primary mb-4">
                 Session
               </h2>
               <Button
@@ -375,10 +378,27 @@ export default function ProfilePage() {
               </Button>
             </div>
 
+            {/* Danger Zone Section */}
+            <div className="rounded-2xl border border-error/30 bg-error-bg p-5 sm:p-6">
+              <h2 className="text-2xl text-error mb-2">
+                Delete account
+              </h2>
+              <p className="text-text-secondary text-sm mb-4">
+                Permanently remove your account, books and purchases. This cannot be undone.
+              </p>
+              <Button
+                variant="danger-outline"
+                size="lg"
+                onClick={handleDeleteAccountClick}
+                className="w-full"
+              >
+                Delete account
+              </Button>
+            </div>
           </div>
 
           {/* Right Column - Books */}
-          <div className="lg:col-span-2 space-y-12">
+          <div className="space-y-12 min-w-0">
             {/* My Books Section */}
             <BooksSection
               books={mappedMyBooks}
@@ -393,23 +413,6 @@ export default function ProfilePage() {
               }}
             />
           </div>
-           {/* Danger Zone Section */}
-            <div className="bg-bg-secondary border border-error/30 rounded-xl p-6">
-              <h2 className="text-xl font-semibold text-error mb-4">
-                Delete Account
-              </h2>
-              <p className="text-text-secondary text-sm mb-4">
-                Irreversible and destructive actions
-              </p>
-              <Button
-                variant="outline"
-                size="lg"
-                onClick={handleDeleteAccountClick}
-                className="w-full border-error text-error hover:bg-error/10"
-              >
-                Delete
-              </Button>
-            </div>
 
         </div>
       </div>
@@ -438,6 +441,6 @@ export default function ProfilePage() {
         onConfirm={handleConfirmDelete}
         onCancel={handleCancelDelete}
       />
-    </main>
+    </div>
   );
 }

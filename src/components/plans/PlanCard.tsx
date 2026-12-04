@@ -18,44 +18,45 @@ export function PlanCard({ plan, isCurrentPlan, isMostPopular, onSelectPlan, isL
   return (
     <div
       className={`
-        relative bg-bg-secondary border rounded-2xl p-8 transition-all duration-300
-        ${isCurrentPlan 
-          ? 'border-accent-tertiary shadow-xl shadow-accent-tertiary/30 scale-[1.02]' 
-          : 'border-border hover:border-accent-primary hover:shadow-xl hover:shadow-accent-primary/10 hover:-translate-y-1'
+        relative flex h-full flex-col rounded-3xl p-6 sm:p-8 transition-[border-color,box-shadow] duration-300
+        ${isCurrentPlan
+          ? 'surface-selected'
+          : isPremium
+            ? 'surface border-accent-buy/40 hover:border-accent-buy/70 hover:shadow-glow'
+            : 'surface hover:border-border-hover'
         }
-        ${isPremium && !isCurrentPlan ? 'hover:border-accent-tertiary hover:shadow-xl hover:shadow-accent-tertiary/20' : ''}
       `}
       role="article"
       aria-label={`${plan.name} plan`}
     >
       {isMostPopular && (
-        <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-          <div className="inline-flex items-center px-4 py-1.5 rounded-full bg-gradient-to-r from-accent-tertiary to-accent-tertiary/80 shadow-lg shadow-accent-tertiary/30">
-            <span className="text-bg-primary text-xs font-bold uppercase tracking-wider">
-              Most Popular
+        <div className="absolute -top-3.5 left-1/2 -translate-x-1/2">
+          <div className="bg-lavender inline-flex items-center whitespace-nowrap rounded-full px-4 py-1 shadow-[0_8px_20px_-8px_rgb(214_182_245/0.6)]">
+            <span className="text-text-on-light text-xs font-semibold">
+              Most popular
             </span>
           </div>
         </div>
       )}
 
       {isCurrentPlan && (
-        <div className="absolute -top-3 left-6">
+        <div className={`absolute ${isMostPopular ? 'top-4 right-4' : '-top-3 left-6'}`}>
           <CurrentPlanBadge />
         </div>
       )}
 
-      <div className={`${isMostPopular ? 'pt-4' : 'pt-2'}`}>
-        <h3 className="text-2xl font-bold text-text-primary mb-3 tracking-tight">
+      <div className={`flex flex-1 flex-col ${isMostPopular ? 'pt-4' : 'pt-2'}`}>
+        <h3 className="font-display text-3xl text-text-primary mb-2">
           {plan.name}
         </h3>
-        
-        <div className="mb-8">
-          <p className="text-4xl font-bold text-text-primary tracking-tight">
+
+        <div className="mb-6 border-b border-border pb-6">
+          <p className={`font-display text-5xl tracking-tight ${isPremium ? 'text-accent-buy' : 'text-text-primary'}`}>
             {plan.price}
           </p>
         </div>
 
-        <div className="mb-8">
+        <div className="mb-8 flex-1">
           <PlanFeatureList features={plan.features} />
         </div>
 
@@ -63,12 +64,12 @@ export function PlanCard({ plan, isCurrentPlan, isMostPopular, onSelectPlan, isL
           <Button
             variant={isCurrentPlan ? "secondary" : isPremium ? "primary" : "outline"}
             size="lg"
-            className="w-full font-semibold"
+            className="w-full"
             disabled={isCurrentPlan || isLoading}
             onClick={() => onSelectPlan?.(plan.id)}
             aria-label={isCurrentPlan ? "Current plan selected" : `Purchase ${plan.name} plan`}
           >
-            {isLoading ? "Processing..." : isCurrentPlan ? "Current Plan" : "Purchase"}
+            {isLoading ? "Processing..." : isCurrentPlan ? "Current plan" : "Purchase"}
           </Button>
         </div>
       </div>

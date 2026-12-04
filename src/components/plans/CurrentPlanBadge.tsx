@@ -2,9 +2,10 @@ import React from "react";
 
 export function CurrentPlanBadge() {
   return (
-    <div className="inline-flex items-center px-3 py-1 rounded-full bg-accent-tertiary/20 border border-accent-tertiary/50">
-      <span className="text-accent-tertiary text-xs font-semibold uppercase tracking-wider">
-        Current Plan
+    <div className="inline-flex items-center gap-1.5 rounded-full border border-accent-buy/60 bg-bg-primary px-3 py-1">
+      <span className="h-1.5 w-1.5 rounded-full bg-accent-buy" aria-hidden="true" />
+      <span className="text-accent-buy text-xs font-semibold">
+        Current plan
       </span>
     </div>
   );

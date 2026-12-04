@@ -13,7 +13,7 @@ export function ChapterPricingFields({ chapter, showFreeToggle, onChange }: Chap
   return (
     <>
       {showFreeToggle && (
-        <label className="flex items-center gap-2 cursor-pointer">
+        <label className="flex min-h-11 items-center gap-3 cursor-pointer">
           <input
             type="checkbox"
             checked={chapter.isFree}
@@ -24,21 +24,21 @@ export function ChapterPricingFields({ chapter, showFreeToggle, onChange }: Chap
                 onChange("price", 0);
               }
             }}
-            className="w-4 h-4 accent-accent-primary"
+            className="w-5 h-5 cursor-pointer"
           />
-          <span className="text-sm text-text-secondary">
+          <span className="text-sm font-medium text-text-primary">
             Free chapter
           </span>
           {chapter.isFree && (
-            <span className="text-xs text-accent-primary ml-2">(Price set to 0)</span>
+            <span className="text-xs text-text-tertiary">Price set to 0</span>
           )}
         </label>
       )}
 
       {!chapter.isFree && (
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2">
           <div>
-            <label className="block text-sm text-text-secondary mb-1">
+            <label className="field-label">
               Price (USD) *
             </label>
             <input
@@ -47,12 +47,12 @@ export function ChapterPricingFields({ chapter, showFreeToggle, onChange }: Chap
               step="0.01"
               value={chapter.price ?? ""}
               onChange={(e) => onChange("price", e.target.value)}
-              className="w-full px-3 py-2 bg-bg-primary border border-border rounded-md text-text-primary outline-none focus:border-accent-primary transition"
+              className="field"
               placeholder="0.00"
             />
           </div>
           <div>
-            <label className="block text-sm text-text-secondary mb-1">
+            <label className="field-label">
               Discount (%)
             </label>
             <input
@@ -63,25 +63,25 @@ export function ChapterPricingFields({ chapter, showFreeToggle, onChange }: Chap
               value={chapter.discount ?? ""}
               onChange={(e) => onChange("discount", e.target.value)}
               disabled={chapter.isFree}
-              className={`w-full px-3 py-2 bg-bg-primary border rounded-md text-text-primary outline-none focus:border-accent-primary transition ${chapter.discountError ? 'border-red-500' : 'border-border'
-                } ${chapter.isFree ? 'opacity-50 cursor-not-allowed' : ''}`}
+              aria-invalid={chapter.discountError ? true : undefined}
+              className="field"
               placeholder="0"
             />
             {chapter.discountError && (
-              <p className="text-xs text-red-500 mt-1">{chapter.discountError}</p>
+              <p className="text-xs text-error mt-1.5" role="alert">{chapter.discountError}</p>
             )}
           </div>
         </div>
       )}
 
       {chapter.price !== undefined && chapter.price !== 0 && (
-        <div className="p-3 bg-bg-secondary rounded-lg border border-border">
+        <div className="p-3 bg-bg-sunken/60 rounded-xl border border-border">
           <p className="text-sm text-text-secondary">
             Base Price:{" "}
-            <span className="font-semibold text-accent-primary">
+            <span className="font-semibold text-accent-buy tabular-nums">
               ${chapter.price.toFixed(2)}
             </span>
-            {chapter.discount && chapter.discount > 0 && (
+            {!!chapter.discount && chapter.discount > 0 && (
               <>
                 {" "}
                 <span className="ml-2 text-text-tertiary">

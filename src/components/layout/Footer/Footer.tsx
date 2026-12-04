@@ -1,53 +1,65 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
+import { BrandMark } from "../Header/BrandMark";
+
+const footerLinks = [
+  { label: "Library", href: "/#books" },
+  { label: "About", href: "/about" },
+  { label: "FAQ", href: "/faq" },
+];
 
 const Footer = () => {
   return (
     <footer
       id="contact"
-      className="overflow-hidden relative z-10 flex flex-col items-center border-t border-border"
+      className="relative mt-16 w-full border-t border-border bg-gradient-to-b from-bg-sunken/40 to-bg-sunken"
       role="contentinfo"
       aria-label="Footer"
     >
-      <div className="w-full max-w-7xl mx-auto flex flex-col lg:flex-row justify-between lg:items-start px-6 py-20 gap-16 lg:gap-10">
-        <div className="flex flex-col items-center lg:items-start gap-6 w-full lg:flex-1 text-center lg:text-left">
-          <h2 className="font-base text-accent-primary tracking-wider capitalize text-3xl 2xl:text-4xl">
-            Contact Us
-          </h2>
-          <address className="not-italic space-y-2 text-text-secondary">
-            <p className="font-alt hover:text-text-primary transition-colors">
-              <a href="mailto:hello@storyplatform.com">hello@storyplatform.com</a>
-            </p>
-          </address>
-        </div>
-
-        <div className="flex flex-col items-center gap-6 w-full lg:flex-1 order-first lg:order-none">
-          <div className="w-48 md:w-56">
-            <span className="font-[Oswald] text-2xl font-bold tracking-[3px] text-text-primary uppercase">
-              Story<span className="text-accent-primary">Platform</span>
-            </span>
-          </div>
-
-          <p className="font-alt text-text-secondary italic max-w-xs text-center pb-4">
-            Discover amazing stories from talented authors
+      <div className="mx-auto grid max-w-site gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] md:py-16 lg:px-8">
+        <div className="flex flex-col gap-4">
+          <span className="flex items-center gap-2.5 text-text-primary">
+            <BrandMark className="h-8 w-8" />
+            <span className="font-display text-2xl tracking-[0.04em]">Story Platform</span>
+          </span>
+          <p className="max-w-xs text-text-secondary leading-relaxed">
+            Discover stories from independent authors. Start with free chapters and unlock the rest when you are hooked.
           </p>
         </div>
 
-        <div className="flex flex-col items-center lg:items-end gap-6 w-full lg:flex-1 text-center lg:text-right">
-          <h2 className="font-base text-accent-primary tracking-wider capitalize text-3xl 2xl:text-4xl">
-            Read Anytime
-          </h2>
+        <nav aria-label="Footer navigation">
+          <h2 className="mb-4 text-lg text-text-primary">Explore</h2>
+          <ul className="flex flex-col gap-1">
+            {footerLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="inline-flex min-h-10 items-center text-text-secondary transition-colors hover:text-text-primary"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-          <div className="space-y-6 text-text-secondary">
-            <p className="font-alt">Free chapters available</p>
-            <p className="font-alt">Premium content unlocked</p>
-          </div>
+        <div>
+          <h2 className="mb-4 text-lg text-text-primary">Contact us</h2>
+          <address className="not-italic">
+            <a
+              href="mailto:hello@storyplatform.com"
+              className="link-accent inline-flex min-h-10 items-center break-all"
+            >
+              hello@storyplatform.com
+            </a>
+          </address>
         </div>
       </div>
 
-      <div className="w-full border-t border-border py-8 text-center">
-        <p className="font-alt text-text-secondary/50 text-sm">
+      <div className="border-t border-border">
+        <p className="mx-auto max-w-site px-4 py-6 text-center text-sm text-text-tertiary sm:px-6 lg:px-8">
           © {new Date().getFullYear()} Story Platform. All rights reserved.
         </p>
       </div>

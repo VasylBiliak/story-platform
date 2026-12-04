@@ -71,13 +71,13 @@ export default function EditBookPage() {
   if (!book) {
     return (
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <h1 className="text-2xl font-bold text-text-primary mb-4">Book Not Found</h1>
+        <h1 className="text-4xl text-text-primary mb-3">Book not found</h1>
         <p className="text-text-secondary mb-6">
           The book you are trying to edit does not exist or has been removed.
         </p>
         <a
           href="/dashboard/books"
-          className="text-accent-primary hover:text-accent-primary-hover font-medium"
+          className="link-accent font-medium"
         >
           Back to Dashboard
         </a>
@@ -86,11 +86,11 @@ export default function EditBookPage() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="mb-8">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div className="mb-6">
         <a
           href="/dashboard/books"
-          className="inline-flex items-center text-text-secondary hover:text-text-primary transition-colors"
+          className="inline-flex min-h-11 items-center rounded-lg pr-3 text-sm font-medium text-text-secondary hover:text-text-primary transition-colors"
         >
           <svg className="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -99,12 +99,12 @@ export default function EditBookPage() {
         </a>
       </div>
 
-      <h1 className="text-3xl font-bold text-text-primary mb-2">Edit Book</h1>
-      <p className="text-text-secondary mb-8">
-        Update your book and chapter details
+      <h1 className="text-4xl sm:text-5xl text-text-primary mb-2">Edit book</h1>
+      <p className="text-text-secondary sm:text-lg mb-8">
+        Update your book and chapter details.
       </p>
 
-      <div className="card card-hover rounded-xl p-6">
+      <div className="card rounded-3xl p-5 sm:p-8">
         <BookForm
           mode="edit"
           initialData={{ book, chapters }}

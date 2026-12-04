@@ -54,33 +54,32 @@ export function FileInput({
   return (
     <div className={`w-full ${className}`}>
       {label && (
-        <label className="block text-sm text-text-secondary mb-1">
+        <p className="field-label">
           {label}
           {maxFiles > 1 && (
-            <span className="text-text-tertiary ml-1">
+            <span className="text-text-tertiary ml-1 font-normal tabular-nums">
               ({currentFiles}/{maxFiles})
             </span>
           )}
-        </label>
+        </p>
       )}
       <label
-        className={`
-          block w-full px-3 py-3 border border-dashed border-border rounded-md 
-          text-text-secondary text-center text-sm transition cursor-pointer
-          hover:border-accent-primary hover:text-text-primary
-          ${isDisabled ? "opacity-50 cursor-not-allowed" : ""}
-        `}
+        className={`upload-zone ${isDisabled ? "opacity-50 cursor-not-allowed pointer-events-none" : ""}`}
+        aria-disabled={isDisabled || undefined}
       >
         <input
           type="file"
           accept={accept}
-          className="hidden"
+          className="sr-only"
           onChange={handleChange}
           disabled={isDisabled}
         />
-        {placeholder}
+        <svg className="w-5 h-5 shrink-0 text-accent-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.75} aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M4 16.5v1.75A1.75 1.75 0 005.75 20h12.5A1.75 1.75 0 0020 18.25V16.5M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5" />
+        </svg>
+        <span>{placeholder}</span>
       </label>
-      {helperText && <p className="mt-1 text-sm text-text-tertiary">{helperText}</p>}
+      {helperText && <p className="mt-1.5 text-sm text-text-tertiary">{helperText}</p>}
     </div>
   );
 }

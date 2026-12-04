@@ -42,10 +42,11 @@ export function BooksGenreFilter({
             type="button"
             onClick={() => onGenreToggle(genre)}
             disabled={disabled || (!selectedGenres.includes(genre) && !canAddMore)}
-            className={`px-3 py-1.5 text-xs rounded-full border transition ${
+            aria-pressed={selectedGenres.includes(genre)}
+            className={`min-h-9 px-3.5 py-1.5 text-sm rounded-full border transition-colors ${
               selectedGenres.includes(genre)
-                ? "bg-accent-primary text-white border-accent-primary"
-                : "bg-bg-primary text-text-secondary border-border hover:border-accent-primary"
+                ? "bg-accent-strong text-text-on-accent border-accent-primary"
+                : "bg-bg-sunken text-text-secondary border-border hover:border-accent-primary/60 hover:text-text-primary"
             } ${(!selectedGenres.includes(genre) && !canAddMore) ? "opacity-50 cursor-not-allowed" : ""} ${disabled ? "opacity-50 cursor-not-allowed" : ""}`}
           >
             {genre}

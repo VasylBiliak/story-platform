@@ -5,6 +5,7 @@ import { Book } from "@/lib/types";
 import { RemotwBooksGrid } from "@/components/books/RemotwBooksGrid";
 import { LocalBooksGrid } from "@/components/books/LocalBooksGrid";
 import { LoadMoreButton } from "@/components/ui/LoadMoreButton/LoadMoreButton";
+import { BooksGridSkeleton, EmptyState } from "@/components/books/BooksGridStates";
 import { CollapsibleFilters } from "@/components/books/CollapsibleFilters";
 import { useBooksPagination } from "@/lib/hooks/useBooksPagination";
 import { MAX_GENRES_PER_BOOK } from "@/lib/constants/genres";
@@ -99,10 +100,19 @@ export default function Library() {
   };
 
   return (
-    <section className="flex flex-col gap-8 px-2 sm:px-4 md:px-8 py-8" id="books">
-      <h1 className="font-[Oswald] text-3xl font-bold uppercase tracking-[3px] mb-8 text-text-primary flex justify-center align-center">
-        Library
-      </h1>     
+    <section
+      className="mx-auto flex w-full max-w-site flex-col gap-8 px-4 py-12 sm:px-6 md:py-16 lg:px-8"
+      id="books"
+      aria-labelledby="library-heading"
+    >
+      <div className="flex flex-col gap-2 border-b border-border pb-6">
+        <h2 id="library-heading" className="text-4xl text-text-primary sm:text-5xl">
+          Library
+        </h2>
+        <p className="max-w-xl text-text-secondary">
+          Browse every published book. Filter by genre or chapter tags to find your next read.
+        </p>
+      </div>
       {/* Filters */}
       <CollapsibleFilters
         searchQuery={searchQuery}
@@ -124,13 +134,12 @@ export default function Library() {
 
       {/* Remote Books with Pagination */}
       {isLoading && remoteBooks.length === 0 ? (
-        <p className="text-text-secondary text-center py-12">
-          Loading books...
-        </p>
+        <BooksGridSkeleton />
       ) : remoteBooks.length === 0 ? (
-        <div className="text-center py-12">
-          <p className="text-text-secondary mb-4">No books found</p>
-        </div>
+        <EmptyState
+          title="No books found"
+          description="Try a different search or clear some filters."
+        />
       ) : (
         <>
           <RemotwBooksGrid books={mappedRemoteBooks} />

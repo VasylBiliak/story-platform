@@ -18,7 +18,7 @@ export function LoadMoreButton({
   isLoading,
   hasMore,
   disabled = false,
-  children = "Load More",
+  children = "Load more",
 }: LoadMoreButtonProps) {
   if (!hasMore) {
     return null;

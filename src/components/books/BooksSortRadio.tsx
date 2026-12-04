@@ -10,72 +10,49 @@ interface BooksSortRadioProps {
   disabled?: boolean;
 }
 
+const OPTIONS: { value: SortOrder; label: string }[] = [
+  { value: "newest", label: "Newest" },
+  { value: "oldest", label: "Oldest" },
+];
+
+/** Segmented control backed by native radio inputs (keyboard and screen-reader friendly) */
 export function BooksSortRadio({
   value,
   onChange,
   disabled = false,
 }: BooksSortRadioProps) {
   return (
-    <div className="flex items-center gap-4">
-      <label className="flex items-center gap-2 cursor-pointer group">
-        <input
-          type="radio"
-          name="sort"
-          value="newest"
-          checked={value === "newest"}
-          onChange={() => onChange("newest")}
-          disabled={disabled}
-          className="hidden"
-        />
-        <div 
-          className={`
-            w-5 h-5 border-2 rounded-full relative transition-all duration-300
-            ${value === "newest" ? "border-accent-primary" : "border-text-primary"}
-            ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
-          `}
-        >
-          <div 
-            className={`
-              absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 
-              w-3 h-3 bg-accent-primary rounded-full transition-all duration-300
-              ${value === "newest" ? "opacity-100 scale-110" : "opacity-0 scale-50"}
-            `}
-          />
-        </div>
-        <span className="font-[Oswald] uppercase text-sm tracking-wider text-text-primary">
-          Newest
-        </span>
-      </label>
-
-      <label className="flex items-center gap-2 cursor-pointer group">
-        <input
-          type="radio"
-          name="sort"
-          value="oldest"
-          checked={value === "oldest"}
-          onChange={() => onChange("oldest")}
-          disabled={disabled}
-          className="hidden"
-        />
-        <div 
-          className={`
-            w-5 h-5 border-2 rounded-full relative transition-all duration-300
-            ${value === "oldest" ? "border-accent-primary" : "border-text-primary"}
-            ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
-          `}
-        >
-          <div 
-            className={`
-              absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 
-              w-3 h-3 bg-accent-primary rounded-full transition-all duration-300
-              ${value === "oldest" ? "opacity-100 scale-110" : "opacity-0 scale-50"}
-            `}
-          />
-        </div>
-        <span className="font-[Oswald] uppercase text-sm tracking-wider text-text-primary">
-          Oldest
-        </span>
-      </label>
+    <div
+      role="radiogroup"
+      aria-label="Sort books"
+      className={`inline-flex shrink-0 rounded-xl border border-border bg-bg-sunken p-1 ${
+        disabled ? "opacity-50" : ""
+      }`}
+    >
+      {OPTIONS.map((option) => {
+        const checked = value === option.value;
+        return (
+          <label
+            key={option.value}
+            className={`relative flex min-h-9 items-center rounded-lg px-4 text-sm font-medium transition-colors duration-200 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent-primary ${
+              checked
+                ? "bg-accent-strong bg-action text-text-on-accent shadow-[0_6px_16px_-10px_rgb(112_56_165/0.9)]"
+                : "text-text-secondary hover:text-text-primary"
+            } ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`}
+          >
+            <input
+              type="radio"
+              name="sort"
+              value={option.value}
+              checked={checked}
+              onChange={() => onChange(option.value)}
+              disabled={disabled}
+              className="sr-only"
+            />
+            {option.label}
+          </label>
+        );
+      })}
     </div>
   );
 }

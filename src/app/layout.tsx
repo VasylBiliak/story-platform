@@ -1,11 +1,12 @@
-import type { Metadata } from 'next';
-import { Montserrat, Almendra, Marcellus } from "next/font/google";
+import type { Metadata, Viewport } from 'next';
+import { Marcellus, Literata } from "next/font/google";
 import "./globals.css";
 
 import Providers from "./providers";
 import Header from "@/components/layout/Header/Header";
 import Footer from "@/components/layout/Footer/Footer";
 
+// Display face: inscriptional Roman capitals for headings and the wordmark
 const marcellus = Marcellus({
   weight: "400",
   subsets: ["latin"],
@@ -13,22 +14,22 @@ const marcellus = Marcellus({
   display: "swap",
 });
 
-const montserrat = Montserrat({
+// Text face: designed for long-form reading on screens; optical sizes keep UI labels crisp
+const literata = Literata({
   subsets: ["latin"],
-  variable: "--font-montserrat",
+  variable: "--font-literata",
   display: "swap",
-});
-
-const almendra = Almendra({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  variable: "--font-decorative",
-  display: "swap",
+  axes: ["opsz"],
 });
 
 export const metadata: Metadata = {
   title: 'Story Platform - Discover Amazing Stories',
   description: 'Explore our collection of captivating books. Read free chapters and unlock premium content from talented authors.',
+};
+
+export const viewport: Viewport = {
+  themeColor: "#24103D",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -39,12 +40,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${marcellus.variable} ${montserrat.variable} ${almendra.variable}`}
+      className={`${marcellus.variable} ${literata.variable}`}
     >
-      <body className="min-h-screen bg-accent-primary text-text-primary">
+      <body className="min-h-screen flex flex-col text-text-primary">
         <Providers>
           <Header />
-          <main className="flex-1">
+          <main className="flex-1 w-full">
             {children}
           </main>
           <Footer />

@@ -16,38 +16,40 @@ export function BulkPurchaseSummary({
   error,
 }: BulkPurchaseSummaryProps) {
   return (
-    <div className="mb-6 p-4 bg-bg-secondary rounded-xl border border-border">
-      <div className="flex items-center justify-between flex-wrap gap-4">
-        <div className="flex items-center gap-6">
-          <div className="text-text-secondary">
-            Selected: <span className="font-semibold text-text-primary">{selectedCount}</span> / {totalCount} chapters
+    <div
+      className="surface-selected mb-6 rounded-2xl p-4 sm:p-5"
+      role="region"
+      aria-label="Selected chapters"
+    >
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center justify-between gap-6 sm:justify-start">
+          <div className="text-sm text-text-secondary">
+            Selected{" "}
+            <span className="font-semibold text-text-primary tabular-nums">{selectedCount}</span>
+            {" "}of {totalCount} chapters
           </div>
-          <div className="text-text-secondary">
-            Total: <span className="font-semibold text-accent-primary">${totalPrice.toFixed(2)}</span>
+          <div className="text-sm text-text-secondary">
+            Total{" "}
+            <span className="text-lg font-semibold text-text-primary tabular-nums">${totalPrice.toFixed(2)}</span>
           </div>
         </div>
-        
+
         <button
+          type="button"
           onClick={onPurchase}
           disabled={isPurchasing}
-          className="inline-flex items-center justify-center text-lg 
-                    cursor-pointer overflow-hidden border-2 border-accent-primary 
-                    px-6 py-3 tracking-[0.15em] text-accent-primary transition-all 
-                    duration-200 
-                    hover:bg-accent-primary hover:text-bg-primary hover:border-accent-primary
-                    active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed
-                    focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary"
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-amethyst-lavender/20 bg-accent-strong bg-action px-6 font-semibold text-text-on-accent shadow-[0_12px_28px_-14px_rgb(112_56_165/0.95)] transition-[background-color,box-shadow,transform] duration-200 hover:bg-none hover:bg-accent-strong-hover active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-bg-primary"
         >
           {isPurchasing ? (
             'Processing...'
           ) : (
-            <>Buy Selected (${totalPrice.toFixed(2)})</>
+            <>Buy selected (${totalPrice.toFixed(2)})</>
           )}
         </button>
       </div>
-      
+
       {error && (
-        <div className="mt-3 p-3 bg-status-error-bg text-status-error rounded-lg text-sm">
+        <div className="mt-3 p-3 rounded-xl border border-error/30 bg-status-error-bg text-status-error text-sm" role="alert">
           {error}
         </div>
       )}

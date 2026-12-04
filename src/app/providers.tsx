@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import { MotionConfig } from 'framer-motion';
 import { AuthProvider } from '@/components/auth/AuthProvider';
 
 interface ProvidersProps {
@@ -9,9 +10,12 @@ interface ProvidersProps {
 
 const Providers: React.FC<ProvidersProps> = ({ children }) => {
   return (
-    <AuthProvider>
-      {children}
-    </AuthProvider>
+    // Respect the OS "reduce motion" setting for every framer-motion animation
+    <MotionConfig reducedMotion="user">
+      <AuthProvider>
+        {children}
+      </AuthProvider>
+    </MotionConfig>
   );
 };
 
