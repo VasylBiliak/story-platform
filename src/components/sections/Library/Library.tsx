@@ -26,7 +26,19 @@ export default function Library() {
   useEffect(() => {
     const fetchMetadata = async () => {
       try {
-        const response = await fetch('/api/books?includeMetadata=true&limit=1');
+        const response = await fetch('/api/books?includeMetadata=true&limit=1', {
+          headers: { Accept: 'application/json' },
+        });
+
+        // A crashed route returns Next's HTML error page, so check before parsing JSON
+        const isJson = response.headers.get('content-type')?.includes('application/json');
+        if (!response.ok || !isJson) {
+          console.error(
+            `[Library] Filter metadata request failed: HTTP ${response.status}. Check the server logs for /api/books.`
+          );
+          return;
+        }
+
         const payload = await response.json();
         console.log('[Library] Metadata response:', payload);
         if (payload.success && payload.data?.metadata) {
