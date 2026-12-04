@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Button } from "@/components/ui";
 import { PLANS, PlanType } from "@/lib/constants/plans";
 import { PlanCard } from "@/components/plans";
 
-export default function PlansPage() {
+function PlansPageContent() {
   const { user, isLoading, refreshUser } = useAuth();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -127,5 +127,20 @@ export default function PlansPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+// useSearchParams() needs a Suspense boundary so the page can be prerendered
+export default function PlansPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen flex items-center justify-center">
+          <p className="text-text-secondary">Loading...</p>
+        </main>
+      }
+    >
+      <PlansPageContent />
+    </Suspense>
   );
 }
